@@ -1,0 +1,20 @@
+# Backup and restore
+
+All backups are made with qRTX over the normal USB connection, with the radio switched on and
+running this firmware. qRTX starts each transfer itself, no radio menu is needed.
+
+| What | In qRTX | Contains | Restore |
+| --- | --- | --- | --- |
+| Codeplug | *Radio > Read from Radio* | Channels, banks, contacts, M17 reflectors and stations | *Radio > Write to Radio* |
+| Saved channels | Memory bank *Device Memory* in the codeplug | Channels saved on the radio with *Save Channel* | Written with the codeplug, only when they changed |
+| Full device backup | *Radio > Full Device Backup...* | Complete 16 MB external flash and calibration | Not editable, for repair only |
+| Firmware | *Firmware Library > Back Up from Radio* | Firmware currently on the radio | *Write to Radio...* |
+
+Where qRTX stores them:
+
+* Linux: `~/.local/share/DM3MAT/qrtx/` (backups in `openrtx-uv390-backups/`, firmware in `firmware/`)
+* Windows: `%APPDATA%\DM3MAT\qrtx\`
+
+The first calibration backup is also kept as `calibration-first.bin` and never overwritten.
+Before saved channels are replaced, the old ones are kept as `devmem-before-write-<date>.bin`.
+Copy this folder somewhere safe after the first installation.
