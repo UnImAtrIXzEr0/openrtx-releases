@@ -8,7 +8,7 @@
    to the vendor firmware.
 3. Calibration stays in the radio: it lives in the external flash, which a firmware update does
    not touch. Once OpenRTX runs, qRTX can save it (see [Backup and restore](backup-and-restore.md)).
-4. Install qRTX and run *USB Access* once (Linux: udev rules, Windows: WinUSB driver for the
+4. [Install qRTX](install-qrtx.md) and run *USB Access* once (Linux: udev rules, Windows: WinUSB driver for the
    bootloader). See [Bootloader mode](bootloader-mode.md#usb-access).
 
 ## Install
