@@ -6,6 +6,10 @@ fork of [qdmr](https://github.com/hmatuschek/qdmr) (GPL-3.0), source:
 [UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX). It only works with radios running
 OpenRTX, not with the vendor firmware.
 
+<p align="center">
+  <img src="../assets/qrtx/channels.png" alt="qRTX main window with the channel list" width="720">
+</p>
+
 ## Download
 
 Open [Releases](../../../releases) and pick the newest release whose tag starts with
