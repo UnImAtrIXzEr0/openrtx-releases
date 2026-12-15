@@ -4,7 +4,8 @@ Ready-to-flash firmware for the **TYT MD-UV380 / MD-UV390 / Retevis RT3S** (with
 GPS), built automatically from the fork
 [UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX). The matching programming
 software is **qRTX**, a fork of qdmr: [UnImAtrIXzEr0/qdmr](https://github.com/UnImAtrIXzEr0/qdmr).
-qRTX downloads the firmware from this repository by itself.
+qRTX downloads the firmware from this repository by itself, and qRTX itself is published
+here as well.
 
 > **This is an unofficial fork build.** It is not made, tested or supported by the
 > [OpenRTX project](https://github.com/OpenRTX/OpenRTX) or by the author of
@@ -28,9 +29,10 @@ Open [Releases](../../releases):
 | Release | What it is |
 | --- | --- |
 | `vX.Y.Z` | Tested on a radio. Use these when there is one. |
-| `test-<date>-<commit>` (pre-release) | Built automatically after every successful build of the integration branch. **Not tested on a radio.** Only the newest 15 are kept. |
+| `test-<date>-<commit>` (pre-release) | Firmware, built automatically after every successful build of the integration branch. **Not tested on a radio.** Only the newest 15 are kept. |
+| `qrtx-test-<date>-<commit>` (pre-release) | qRTX for Linux (AppImage) and Windows (zip), built automatically. Only the newest 10 are kept. See [Installing qRTX](docs/install-qrtx.md). |
 
-Each release contains:
+Each firmware release contains:
 
 | File | Use |
 | --- | --- |
@@ -41,13 +43,14 @@ Each release contains:
 
 ## Quick start
 
-1. **First time on OpenRTX?** Read [First installation](docs/first-installation.md). It tells
+1. **Install qRTX**: [Installing qRTX](docs/install-qrtx.md).
+2. **First time on OpenRTX?** Read [First installation](docs/first-installation.md). It tells
    you what to keep from the vendor firmware first.
-2. **Update with qRTX** (recommended): *Radio > Firmware Library... > Download...*, then
+3. **Update with qRTX** (recommended): *Radio > Firmware Library... > Download...*, then
    *Write to Radio...*. See [Updating with qRTX](docs/update-with-qrtx.md).
-3. **Update without qRTX**: [Flashing with radio_tool](docs/flash-with-radio_tool.md).
-4. Back up codeplug, saved channels and calibration: [Backup and restore](docs/backup-and-restore.md).
-5. Something went wrong? [Troubleshooting](docs/troubleshooting.md).
+4. **Update without qRTX**: [Flashing with radio_tool](docs/flash-with-radio_tool.md).
+5. Back up codeplug, saved channels and calibration: [Backup and restore](docs/backup-and-restore.md).
+6. Something went wrong? [Troubleshooting](docs/troubleshooting.md).
 
 ## Bootloader mode in one line
 
