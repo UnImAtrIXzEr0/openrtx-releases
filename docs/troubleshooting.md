@@ -25,9 +25,6 @@ error means the file was damaged on the way; it is not stored.
 **Report a problem**
 Open an issue in this repository with the release tag (or *Info > Build* on the radio), your
 radio model, what you did and what the radio showed. qRTX can prepare the details:
-*Maintenance > Create Test Report*. Please do not report these builds to the original OpenRTX or
+*Maintenance > Create Test Report* (see the
+[qRTX README](https://github.com/UnImAtrIXzEr0/qRTX#screenshots)). Please do not report these builds to the original OpenRTX or
 qdmr projects.
-
-<p align="center">
-  <img src="../assets/qrtx/test-report.png" alt="qRTX test report dialog" width="480">
-</p>

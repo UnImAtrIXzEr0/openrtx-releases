@@ -26,7 +26,7 @@ the user guides.
 ## Contents
 
 - [What this edition adds](#what-this-edition-adds)
-- [qRTX at a glance](#qrtx-at-a-glance)
+- [qRTX](#qrtx)
 - [Supported radios](#supported-radios)
 - [Downloads](#downloads)
 - [Guides](#guides)
@@ -54,42 +54,41 @@ The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
 | <img src="assets/06-transmit.gif" alt="M17 transmit" width="240"> | <img src="assets/08-echo.gif" alt="M17 message test via ECHO" width="240"> | <img src="assets/09-settings.gif" alt="Settings menu" width="240"> |
 | TX screen with destination, power and frequency; PTT in a menu transmits at once | Test message to ECHO through hotspot or repeater | Display, radio, M17 and GPS settings on the radio |
 
-## qRTX at a glance
+## qRTX
 
-qRTX is the matching programming software: one window, the radio's menu logic in the sidebar,
-and nothing of the DMR world you do not need on an M17/FM radio.
-
-<p align="center">
-  <img src="assets/qrtx/channels.png" alt="qRTX main window with the channel list" width="820"><br>
-  <sub>Channels: FM and M17 side by side, repeater offset instead of a TX frequency, power in watts.</sub>
-</p>
-
-| Device settings | Destinations |
-| :---: | :---: |
-| <a href="assets/qrtx/device-settings.png"><img src="assets/qrtx/device-settings.png" alt="qRTX device settings" width="400"></a> | <a href="assets/qrtx/destinations.png"><img src="assets/qrtx/destinations.png" alt="qRTX M17 destinations" width="400"></a> |
-| Callsign, display, M17 and radio settings, read and written directly. | M17 reflectors and stations as the radio shows them (up to 64). |
-| **Reflector directory** | **Message templates** |
-| <a href="assets/qrtx/reflector-directory.png"><img src="assets/qrtx/reflector-directory.png" alt="qRTX M17 reflector directory" width="400"></a> | <a href="assets/qrtx/message-templates.png"><img src="assets/qrtx/message-templates.png" alt="qRTX message templates" width="400"></a> |
-| Pick reflectors from the official M17 host list, with search. | Ready-made texts for M17 messages on the radio. |
-| **Maintenance** | **Firmware download** |
-| <a href="assets/qrtx/maintenance.png"><img src="assets/qrtx/maintenance.png" alt="qRTX maintenance page" width="400"></a> | <a href="assets/qrtx/firmware-download.png"><img src="assets/qrtx/firmware-download.png" alt="qRTX firmware download from this repository" width="400"></a> |
-| Firmware update, library, full backup, clean-up, test report, USB access. | New firmware straight from this repository, checked against `SHA256SUMS`. |
-
-Screenshots: qRTX built from [`34899b3`](https://github.com/UnImAtrIXzEr0/qRTX/commit/34899b3) on
-Linux, with a demo codeplug (callsigns other than DB2OE are made up).
+[**qRTX**](https://github.com/UnImAtrIXzEr0/qRTX) is the matching programming software (Linux and Windows): codeplug, M17
+reflectors and stations, device settings, backups and firmware updates over USB. It is a separate
+project with its own repository, screenshots and guides: see the [qRTX README](https://github.com/UnImAtrIXzEr0/qRTX#readme).
+Its ready-to-run packages are published here, next to the firmware (see [Downloads](#downloads)).
 
 ## Supported radios
 
-| Radio | Firmware file | Status in this edition |
-| --- | --- | --- |
-| TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | `openrtx_mduv3x0.bin` | **Tested** on a radio, supported by qRTX |
-| TYT MD-380/390, Retevis RT3 (`md3x0`), Baofeng DM-1701 / Retevis RT84 (`dm1701`), TYT MD-9600 (`md9600`), Radioddity GD-77 (`gd77`), Baofeng DM-1801 (`dm1801`), Module17 (`mod17`), Connect Systems CS7000 / CS7000 Plus (`cs7000`, `cs7000p`), Radtel RT-4D (`rt4d`) | `openrtx_<radio>.bin` / `.sgl` / `.dfu` | Built from the same source, **not tested** in this edition, not supported by qRTX. Prefer the [official OpenRTX releases](https://github.com/OpenRTX/OpenRTX/releases) for these. |
+Every firmware release contains builds for all radios that OpenRTX supports, made by the same
+automatic build from the same source. The changes of this edition are developed and tested
+mainly on the **MD-UV3x0**; the other builds get them too, but nobody has tested them on a radio
+in this edition.
 
-qRTX only talks to MD-UV380, MD-UV390 and RT3S radios running this firmware.
+| Firmware file | Radio | Status in this edition | qRTX |
+| --- | --- | --- | --- |
+| `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on a radio | yes |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: own adjustments, first hardware test under way | yes (untested) |
+| `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | Untested | no |
+| `openrtx_md9600.bin` | TYT MD-9600 | Untested | no |
+| `openrtx_gd77.sgl` | Radioddity GD-77 | Untested | no |
+| `openrtx_dm1801.sgl` | Baofeng DM-1801 | Untested | no |
+| `openrtx_mod17.bin` | M17 Project Module17 | Untested | no |
+| `openrtx_cs7000.bin`, `.dfu` | Connect Systems CS7000 | Untested | no |
+| `openrtx_cs7000p.bin`, `.dfu` | Connect Systems CS7000 Plus | Untested | no |
+| `openrtx_rt4d.bin` | Radtel RT-4D | Untested | no |
+
+For the untested radios, prefer the [official OpenRTX releases](https://github.com/OpenRTX/OpenRTX/releases).
+If you try one of them anyway, please tell us how it went in an [issue](../../issues). The
+LilyGO T-TWR Plus build of OpenRTX is not published here.
 
 ## Downloads
 
-Open [Releases](../../releases). There are three kinds:
+Open [Releases](../../releases). This repository publishes the firmware **and** the qRTX
+packages, so there are three kinds:
 
 | Tag | What it is |
 | --- | --- |
@@ -114,13 +113,18 @@ qRTX finds and downloads new firmware from this repository by itself
 
 ## Guides
 
-1. [Installing qRTX](docs/install-qrtx.md): Linux and Windows, USB access.
-2. [First installation](docs/first-installation.md): coming from the TYT / Retevis firmware.
-3. [Updating with qRTX](docs/update-with-qrtx.md): download, check and write firmware.
-4. [Bootloader mode](docs/bootloader-mode.md): over USB from qRTX or with the buttons.
-5. [Backup and restore](docs/backup-and-restore.md): codeplug, saved channels, full device backup, calibration.
-6. [Flashing with radio_tool](docs/flash-with-radio_tool.md): without qRTX, from the command line.
-7. [Troubleshooting](docs/troubleshooting.md) and how to report a problem.
+Firmware:
+
+1. [First installation](docs/first-installation.md): coming from the TYT / Retevis firmware.
+2. [Bootloader mode](docs/bootloader-mode.md): over USB from qRTX or with the buttons.
+3. [Flashing with radio_tool](docs/flash-with-radio_tool.md): without qRTX, from the command line.
+4. [Troubleshooting](docs/troubleshooting.md) and how to report a problem.
+
+qRTX (in the [qRTX repository](https://github.com/UnImAtrIXzEr0/qRTX)):
+
+1. [Installing qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md): Linux and Windows, USB access.
+2. [Updating the firmware with qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/firmware-update.md): download, check and write firmware.
+3. [Backup and restore](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/backup-and-restore.md): codeplug, saved channels, full device backup, calibration.
 
 **Bootloader mode in one line:** radio off, hold **PTT** and the **button above PTT**, switch on;
 the LED blinks red/green and the display stays dark. With this firmware on the radio, qRTX can
