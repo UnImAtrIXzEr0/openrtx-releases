@@ -7,13 +7,13 @@
    firmware that is on the radio now can **not** be read out, so this file is the only way back
    to the vendor firmware.
 3. Calibration stays in the radio: it lives in the external flash, which a firmware update does
-   not touch. Once OpenRTX runs, qRTX can save it (see [Backup and restore](backup-and-restore.md)).
-4. [Install qRTX](install-qrtx.md) and run *USB Access* once (Linux: udev rules, Windows: WinUSB driver for the
+   not touch. Once OpenRTX runs, qRTX can save it (see [Backup and restore](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/backup-and-restore.md)).
+4. [Install qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md) and run *USB Access* once (Linux: udev rules, Windows: WinUSB driver for the
    bootloader). See [Bootloader mode](bootloader-mode.md#usb-access).
 
 ## Install
 
-Either with qRTX ([Updating with qRTX](update-with-qrtx.md)): *Download...*, then
+Either with qRTX ([Updating with qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/firmware-update.md)): *Download...*, then
 *Write to Radio...*, or with radio_tool ([Flashing with radio_tool](flash-with-radio_tool.md)).
 
 Coming from the vendor firmware, qRTX cannot switch the radio to bootloader mode itself and
