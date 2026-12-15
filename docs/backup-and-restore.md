@@ -12,8 +12,11 @@ running this firmware. qRTX starts each transfer itself, no radio menu is needed
 
 Where qRTX stores them:
 
-* Linux: `~/.local/share/DM3MAT/qrtx/` (backups in `openrtx-uv390-backups/`, firmware in `firmware/`)
-* Windows: `%APPDATA%\DM3MAT\qrtx\`
+* Linux: `~/.local/share/qRTX/qrtx/` (backups in `openrtx-uv390-backups/`, firmware in `firmware/`)
+* Windows: `%APPDATA%\qRTX\qrtx\`
+
+Older qRTX versions used a `DM3MAT` folder instead of `qRTX`. The current version copies
+that data over on its first start and leaves the old folder in place.
 
 The first calibration backup is also kept as `calibration-first.bin` and never overwritten.
 Before saved channels are replaced, the old ones are kept as `devmem-before-write-<date>.bin`.
