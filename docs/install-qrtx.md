@@ -3,7 +3,7 @@
 qRTX is the programming software for the MD-UV380 / MD-UV390 / RT3S running this firmware:
 codeplug, M17 reflectors and stations, device settings, backups and firmware updates. It is a
 fork of [qdmr](https://github.com/hmatuschek/qdmr) (GPL-3.0), source:
-[UnImAtrIXzEr0/qdmr](https://github.com/UnImAtrIXzEr0/qdmr). It only works with radios running
+[UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX). It only works with radios running
 OpenRTX, not with the vendor firmware.
 
 ## Download
