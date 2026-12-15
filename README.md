@@ -39,7 +39,7 @@ The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
 
 - M17: reflector link/unlink and station destinations from the radio, M17 messages (SMS),
   remote callsign and position/distance display, microphone gain and filter settings.
-- FM: microphone gain, repeater shift in VFO, fixes for volume and channel knob.
+- FM: repeater shift in VFO, fixes for volume and channel knob.
 - Low TX power levels for hotspot use, reworked menu, display dimming.
 - Channels saved on the radio ("Device Memory").
 - USB backup/restore, device settings and firmware update with qRTX, including switching to
@@ -54,7 +54,7 @@ The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
 | Radio | Firmware file | Status in this edition |
 | --- | --- | --- |
 | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | `openrtx_mduv3x0.bin` | **Tested** on a radio, supported by qRTX |
-| TYT MD-380/390, Retevis RT3 (`md3x0`), Baofeng DM-1701 / Retevis RT84 (`dm1701`), TYT MD-9600 (`md9600`), Radioddity GD-77 (`gd77`), Baofeng DM-1801 (`dm1801`), Module17 (`mod17`), Connect Systems CS7000 / CS7000-P (`cs7000`, `cs7000p`), Ruyage RT-4D (`rt4d`) | `openrtx_<radio>.bin` / `.sgl` / `.dfu` | Built from the same source, **not tested** in this edition, not supported by qRTX. Prefer the [official OpenRTX releases](https://github.com/OpenRTX/OpenRTX/releases) for these. |
+| TYT MD-380/390, Retevis RT3 (`md3x0`), Baofeng DM-1701 / Retevis RT84 (`dm1701`), TYT MD-9600 (`md9600`), Radioddity GD-77 (`gd77`), Baofeng DM-1801 (`dm1801`), Module17 (`mod17`), Connect Systems CS7000 / CS7000 Plus (`cs7000`, `cs7000p`), Radtel RT-4D (`rt4d`) | `openrtx_<radio>.bin` / `.sgl` / `.dfu` | Built from the same source, **not tested** in this edition, not supported by qRTX. Prefer the [official OpenRTX releases](https://github.com/OpenRTX/OpenRTX/releases) for these. |
 
 qRTX only talks to MD-UV380, MD-UV390 and RT3S radios running this firmware.
 
@@ -137,7 +137,7 @@ and come **without any warranty**; see the GPL for details.
   [OpenRTX README](https://github.com/OpenRTX/OpenRTX#license) and its `REUSE.toml`/`LICENSES/`:
   Miosix kernel (GPL-2.0-or-later), Codec 2 (LGPL-2.1), minmea (WTFPL), QRCode and qdec (MIT),
   Adafruit fonts (Ubuntu Font Licence 1.0), Pictogrammers icons and CMSIS headers (Apache-2.0),
-  STM32 USB driver (MCD-ST Liberty SW License V2), vendor headers (BSD-3-Clause).
+  STM32 USB driver (MCD-ST Liberty SW License V2), vendor headers (BSD-3-Clause, BSD-3-Clause-Clear).
 - **qRTX**: based on qdmr, © 2019-2026 Hannes Matuschek (DM3MAT), GPL-3.0-or-later, plus the
   changes of this fork. The packages bundle Qt 6 (LGPL-3.0), libusb (LGPL-2.1), yaml-cpp (MIT)
   and their dependencies under their own licenses; the Windows package also contains
