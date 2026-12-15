@@ -3,7 +3,7 @@
 Ready-to-use **firmware** for the TYT MD-UV380 / MD-UV390 and Retevis RT3S, and **qRTX**, the
 matching programming software for Linux and Windows. Both are built automatically from the forks
 [UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX) and
-[UnImAtrIXzEr0/qdmr](https://github.com/UnImAtrIXzEr0/qdmr), and published here together with
+[UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX), and published here together with
 the user guides.
 
 <p align="center">
@@ -105,7 +105,7 @@ links the build log. The complete corresponding source code is in the public for
 | Component | Source of these builds | Upstream |
 | --- | --- | --- |
 | Firmware | [UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX) | [OpenRTX/OpenRTX](https://github.com/OpenRTX/OpenRTX) |
-| qRTX | [UnImAtrIXzEr0/qdmr](https://github.com/UnImAtrIXzEr0/qdmr) | [hmatuschek/qdmr](https://github.com/hmatuschek/qdmr) |
+| qRTX | [UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX) | [hmatuschek/qdmr](https://github.com/hmatuschek/qdmr) |
 
 ## Credits
 
