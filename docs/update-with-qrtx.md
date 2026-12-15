@@ -3,6 +3,11 @@
 qRTX keeps a firmware library: downloaded releases, imported files and firmware read from the
 radio. It is under *Radio > Firmware Library...* (or *Radio > Update Firmware...*).
 
+<p align="center">
+  <img src="../assets/qrtx/maintenance.png" alt="qRTX maintenance page" width="720"><br>
+  <sub>The same functions are on the <i>Maintenance</i> page of the sidebar.</sub>
+</p>
+
 ## Download
 
 1. *Radio > Firmware Library... > Download...*
@@ -11,6 +16,10 @@ radio. It is under *Radio > Firmware Library...* (or *Radio > Update Firmware...
 3. Choose a release and click *Download*. qRTX downloads `openrtx_mduv3x0.bin`, checks it
    against `SHA256SUMS` and adds it to the library. A file with a wrong checksum is not stored.
    Nothing is written to the radio yet.
+
+<p align="center">
+  <img src="../assets/qrtx/firmware-download.png" alt="qRTX: download firmware from this repository" width="560">
+</p>
 
 ## Write
 
@@ -37,3 +46,7 @@ Linux, WinUSB driver on Windows) and tries again.
 Every firmware in the library can be written again. Use *Mark as Working* on a firmware that
 runs well, so you find it quickly later ("Known good"). *Back Up from Radio* saves the firmware
 of a radio running OpenRTX at any time.
+
+<p align="center">
+  <img src="../assets/qrtx/firmware-library.png" alt="qRTX firmware library with a firmware marked as known good" width="720">
+</p>

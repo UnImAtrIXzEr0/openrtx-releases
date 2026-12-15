@@ -26,6 +26,7 @@ the user guides.
 ## Contents
 
 - [What this edition adds](#what-this-edition-adds)
+- [qRTX at a glance](#qrtx-at-a-glance)
 - [Supported radios](#supported-radios)
 - [Downloads](#downloads)
 - [Guides](#guides)
@@ -48,6 +49,34 @@ The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
 | M17 receive | Destinations | SMS |
 | :---: | :---: | :---: |
 | <img src="assets/04-m17-receive.gif" alt="M17 receive" width="240"> | <img src="assets/05-destinations.gif" alt="M17 destinations" width="240"> | <img src="assets/07-sms.gif" alt="M17 SMS" width="240"> |
+| Incoming call with callsign, meta text and distance | Reflectors and stations, link and unlink from the radio | Write, send and read M17 messages |
+| **Transmit** | **Message test via ECHO** | **Settings** |
+| <img src="assets/06-transmit.gif" alt="M17 transmit" width="240"> | <img src="assets/08-echo.gif" alt="M17 message test via ECHO" width="240"> | <img src="assets/09-settings.gif" alt="Settings menu" width="240"> |
+| TX screen with destination, power and frequency; PTT in a menu transmits at once | Test message to ECHO through hotspot or repeater | Display, radio, M17 and GPS settings on the radio |
+
+## qRTX at a glance
+
+qRTX is the matching programming software: one window, the radio's menu logic in the sidebar,
+and nothing of the DMR world you do not need on an M17/FM radio.
+
+<p align="center">
+  <img src="assets/qrtx/channels.png" alt="qRTX main window with the channel list" width="820"><br>
+  <sub>Channels: FM and M17 side by side, repeater offset instead of a TX frequency, power in watts.</sub>
+</p>
+
+| Device settings | Destinations |
+| :---: | :---: |
+| <a href="assets/qrtx/device-settings.png"><img src="assets/qrtx/device-settings.png" alt="qRTX device settings" width="400"></a> | <a href="assets/qrtx/destinations.png"><img src="assets/qrtx/destinations.png" alt="qRTX M17 destinations" width="400"></a> |
+| Callsign, display, M17 and radio settings, read and written directly. | M17 reflectors and stations as the radio shows them (up to 64). |
+| **Reflector directory** | **Message templates** |
+| <a href="assets/qrtx/reflector-directory.png"><img src="assets/qrtx/reflector-directory.png" alt="qRTX M17 reflector directory" width="400"></a> | <a href="assets/qrtx/message-templates.png"><img src="assets/qrtx/message-templates.png" alt="qRTX message templates" width="400"></a> |
+| Pick reflectors from the official M17 host list, with search. | Ready-made texts for M17 messages on the radio. |
+| **Maintenance** | **Firmware download** |
+| <a href="assets/qrtx/maintenance.png"><img src="assets/qrtx/maintenance.png" alt="qRTX maintenance page" width="400"></a> | <a href="assets/qrtx/firmware-download.png"><img src="assets/qrtx/firmware-download.png" alt="qRTX firmware download from this repository" width="400"></a> |
+| Firmware update, library, full backup, clean-up, test report, USB access. | New firmware straight from this repository, checked against `SHA256SUMS`. |
+
+Screenshots: qRTX built from [`34899b3`](https://github.com/UnImAtrIXzEr0/qRTX/commit/34899b3) on
+Linux, with a demo codeplug (callsigns other than DB2OE are made up).
 
 ## Supported radios
 
