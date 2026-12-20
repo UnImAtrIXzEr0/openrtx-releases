@@ -120,6 +120,11 @@ Firmware:
 3. [Flashing with radio_tool](docs/flash-with-radio_tool.md): without qRTX, from the command line.
 4. [Troubleshooting](docs/troubleshooting.md) and how to report a problem.
 
+Hotspot (any M17 radio):
+
+- [M17 hotspot fixes](docs/hotspot.md): modem firmware for the MMDVM_HS_Dual_Hat with much lower
+  M17 bit error rate, and an interim MMDVMHost patch that shows the real sender of reflector traffic.
+
 qRTX (in the [qRTX repository](https://github.com/UnImAtrIXzEr0/qRTX)):
 
 1. [Installing qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md): Linux and Windows, USB access.
