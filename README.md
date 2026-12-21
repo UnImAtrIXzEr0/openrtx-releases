@@ -8,7 +8,7 @@ the user guides.
 
 <p align="center">
   <img src="assets/openrtx-db2oe-demo.gif" alt="Demo of the firmware: start, menu, channels, M17 receive, destinations, transmit, SMS, echo, settings, info" width="328"><br>
-  <sub>Recorded in the OpenRTX emulator with simulated M17 traffic (callsigns other than DB2OE are made up).
+  <sub>Recorded in the OpenRTX emulator (build test71, 21 Dec 2026) with simulated M17 traffic (callsigns other than DB2OE are made up).
   Full video: <a href="assets/openrtx-db2oe-demo.mp4">openrtx-db2oe-demo.mp4</a> (4 min).</sub>
 </p>
 
@@ -52,7 +52,7 @@ The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
 | Incoming call with callsign, meta text and distance | Reflectors and stations, link and unlink from the radio | Write, send and read M17 messages |
 | **Transmit** | **Message test via ECHO** | **Settings** |
 | <img src="assets/06-transmit.gif" alt="M17 transmit" width="240"> | <img src="assets/08-echo.gif" alt="M17 message test via ECHO" width="240"> | <img src="assets/09-settings.gif" alt="Settings menu" width="240"> |
-| TX screen with destination, power and frequency; PTT in a menu transmits at once | Test message to ECHO through hotspot or repeater | Display, radio, M17 and GPS settings on the radio |
+| TX screen with destination, power and frequency; PTT in a menu transmits at once | Test message to ECHO through hotspot or repeater | Display, radio, audio and M17 settings on the radio |
 
 ## qRTX
 
