@@ -100,6 +100,10 @@ packages, so there are these kinds:
 The version numbers belong to this fork and its own line (1.0.0, 1.0.0-beta.1, ...). They are
 not versions of the official OpenRTX (which is at 0.5) or of qdmr.
 
+**Beta testers wanted.** If you try a beta, please tell us in an [issue](../../issues) whether it
+works, also if everything does: radio model and variant, the version from *Info > Build* and
+*Help > About* in qRTX, your system, and a few lines on what worked and what did not.
+
 A firmware release contains:
 
 | File | Use |

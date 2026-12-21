@@ -99,9 +99,10 @@ tags and their names need the maintainer's OK.
 
 1. Pick the commits to release in both repositories (merged into `master` of OpenRTX and `main`
    of qRTX).
-2. Set the tag on both, e.g. `v1.0.0-beta.1`, and push it (*Releases > Draft a new release >
-   Choose a tag*, target the commit, then cancel the draft; or `git tag v1.0.0-beta.1 <commit>`
-   and `git push origin v1.0.0-beta.1`).
+2. Set the tag on both, e.g. `v1.0.0-beta.1`, and push it:
+   `git tag -a v1.0.0-beta.1 <commit> -m "..."` and `git push origin v1.0.0-beta.1`. (The web
+   page only creates a tag together with a release, which is not wanted in the source
+   repositories.)
 3. Each push of a `v*` tag is built and published here automatically as a candidate:
    `test-<date>-<commit>` titled *Beta candidate 1.0.0-beta.1 (...)* and
    `qrtx-test-<date>-<commit>` titled *qRTX beta candidate 1.0.0-beta.1 (...)*. The radio and
@@ -109,36 +110,25 @@ tags and their names need the maintainer's OK.
 4. Test the candidate firmware on a radio and the candidate qRTX. If something fails, fix it
    and use the next number (`beta.2`); a number is never reused. Candidates are pruned like test
    builds, so publish within 15 firmware / 10 qRTX builds.
-5. Download the files of both candidates into one folder and join the checksums. The firmware's
-   `build-info.json` keeps its name (qRTX reads it); qRTX's is `qrtx-build-info.json`.
-6. Create the release `v1.0.0-beta.1` on `main` of this repository with all files:
-   - Title: `OpenRTX DB2OE edition 1.0.0-beta.1` (stable: `... 1.0.0`).
-   - Notes: what changed, the tested radio, links to both candidate releases and commits.
-   - Beta: *Set as a pre-release* **on**. Stable: off, and *Set as the latest release* on.
+5. Write the notes to `release-notes/<version>.md` in this repository (pull request): what
+   changed, what was tested, known gaps, and how testers can report back.
+6. Run *Actions > publish-version > Run workflow* with the version and the two candidate
+   releases (`test-...` and `qrtx-test-...`). The workflow checks that both candidates are
+   built from that version tag and that all checksums match, then creates the release
+   `OpenRTX DB2OE edition <version>` on `main` with all files unchanged and one joined
+   `SHA256SUMS`. A beta is marked as pre-release, a stable version as latest release. It refuses
+   to overwrite an existing release.
 7. Update the table under *Downloads* in the README if needed.
+
+The firmware's `build-info.json` keeps its name (qRTX reads it); qRTX's is
+`qrtx-build-info.json`.
 
 qRTX lists a beta in its firmware download without *Show test builds*. A qRTX built from a version
 tag offers only version releases under *Check for Updates*, never automatic test builds. A build
 after the tag (`1.0.0-beta.1+3`, e.g. a test build of `main`) is a test build: it is offered test
 builds as before.
 
-With the GitHub command line, steps 5 and 6 are:
-
-```
-FW=test-YYYYMMDD-HHMM-xxxxxxxx         # firmware beta candidate
-QRTX=qrtx-test-YYYYMMDD-HHMM-xxxxxxxx  # qRTX beta candidate
-VER=v1.0.0-beta.1
-mkdir -p ~/release-$VER/fw ~/release-$VER/qrtx ~/release-$VER/all && cd ~/release-$VER
-gh release download "$FW" -R UnImAtrIXzEr0/openrtx-releases -D fw
-gh release download "$QRTX" -R UnImAtrIXzEr0/openrtx-releases -D qrtx
-(cd fw && sha256sum -c --ignore-missing SHA256SUMS) && (cd qrtx && sha256sum -c --ignore-missing SHA256SUMS) || exit 1
-cp fw/* qrtx/* all/ && cat fw/SHA256SUMS qrtx/SHA256SUMS > all/SHA256SUMS
-gh release create "$VER" all/* -R UnImAtrIXzEr0/openrtx-releases --target main --prerelease \
-  --title "OpenRTX DB2OE edition ${VER#v}" --notes-file ~/NOTES-$VER.md
-```
-
-Write the notes to `~/NOTES-<version>.md` first. For a stable release replace `--prerelease`
-with `--latest`. Version releases are never pruned.
+Version releases are never pruned.
 
 To flash a version directly, without looking up a commit:
 

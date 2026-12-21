@@ -1,0 +1,89 @@
+name: publish-version
+
+# Publishes a version release (beta or stable) of the DB2OE edition: the files of a tested
+# firmware candidate and a tested qRTX candidate, both built from the tag v<version>, unchanged
+# in one release with joined SHA256SUMS. Started by hand only: Actions > publish-version > Run
+# workflow. The notes come from release-notes/<version>.md in this repository, so they are
+# reviewed in a pull request first. See docs/how-releases-are-made.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag, e.g. v1.0.0-beta.1"
+        required: true
+      firmware_tag:
+        description: "Firmware candidate release, test-YYYYMMDD-HHMM-<sha8>"
+        required: true
+      qrtx_tag:
+        description: "qRTX candidate release, qrtx-test-YYYYMMDD-HHMM-<sha8>"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-version
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+      FW_TAG: ${{ inputs.firmware_tag }}
+      QRTX_TAG: ${{ inputs.qrtx_tag }}
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check the inputs
+      run: |
+        set -eu
+        [[ "$VERSION" =~ ^v[1-9][0-9]*\.[0-9]+\.[0-9]+(-beta\.[1-9][0-9]*)?$ ]] \
+          || { echo "::error::version must look like v1.0.0-beta.1 or v1.0.0"; exit 1; }
+        [[ "$FW_TAG" =~ ^test-[0-9]{8}-[0-9]{4}-[0-9a-f]{8}$ ]] \
+          || { echo "::error::firmware_tag must be a test-... release"; exit 1; }
+        [[ "$QRTX_TAG" =~ ^qrtx-test-[0-9]{8}-[0-9]{4}-[0-9a-f]{8}$ ]] \
+          || { echo "::error::qrtx_tag must be a qrtx-test-... release"; exit 1; }
+        if gh release view "$VERSION" >/dev/null 2>&1; then
+          echo "::error::release $VERSION exists already"; exit 1
+        fi
+        test -s "release-notes/$VERSION.md" \
+          || { echo "::error::release-notes/$VERSION.md is missing"; exit 1; }
+
+    - name: Download and check both candidates
+      run: |
+        set -eu
+        mkdir fw qrtx all
+        gh release download "$FW_TAG" -D fw
+        gh release download "$QRTX_TAG" -D qrtx
+        (cd fw && sha256sum -c SHA256SUMS)
+        (cd qrtx && sha256sum -c SHA256SUMS)
+        # Both must be built from the version tag (beta candidates), not from a branch
+        want="${VERSION#v}"
+        fwv=$(jq -r '.version // ""' fw/build-info.json)
+        qv=$(jq -r '.version // ""' qrtx/qrtx-build-info.json)
+        echo "firmware candidate: version '$fwv', commit $(jq -r .commit fw/build-info.json)"
+        echo "qRTX candidate: version '$qv', commit $(jq -r .commit qrtx/qrtx-build-info.json)"
+        [ "$fwv" = "$want" ] || { echo "::error::$FW_TAG is not built from $VERSION"; exit 1; }
+        [ "$qv" = "$want" ] || { echo "::error::$QRTX_TAG is not built from $VERSION"; exit 1; }
+
+    - name: Publish
+      run: |
+        set -eu
+        cp fw/* qrtx/* all/
+        cat fw/SHA256SUMS qrtx/SHA256SUMS > all/SHA256SUMS
+        (cd all && sha256sum -c SHA256SUMS && ls -l)
+        notes=$(mktemp)
+        {
+          cat "release-notes/$VERSION.md"
+          echo
+          echo "---"
+          echo "Firmware: candidate $FW_TAG, $(jq -r '.source + "@" + .commit' fw/build-info.json)."
+          echo "qRTX: candidate $QRTX_TAG, $(jq -r '.source + "@" + .commit' qrtx/qrtx-build-info.json)."
+        } > "$notes"
+        if [[ "$VERSION" == *-beta.* ]]; then kind=(--prerelease --latest=false); else kind=(--latest); fi
+        gh release create "$VERSION" all/* --target main "${kind[@]}" \
+          --title "OpenRTX DB2OE edition ${VERSION#v}" --notes-file "$notes"
