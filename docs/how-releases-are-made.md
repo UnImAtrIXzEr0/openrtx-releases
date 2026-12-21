@@ -117,8 +117,10 @@ tags and their names need the maintainer's OK.
    - Beta: *Set as a pre-release* **on**. Stable: off, and *Set as the latest release* on.
 7. Update the table under *Downloads* in the README if needed.
 
-qRTX lists a beta in its firmware download without *Show test builds*. A qRTX that has a version
-offers only version releases under *Check for Updates*, never automatic test builds.
+qRTX lists a beta in its firmware download without *Show test builds*. A qRTX built from a version
+tag offers only version releases under *Check for Updates*, never automatic test builds. A build
+after the tag (`1.0.0-beta.1+3`, e.g. a test build of `main`) is a test build: it is offered test
+builds as before.
 
 With the GitHub command line, steps 5 and 6 are:
 
