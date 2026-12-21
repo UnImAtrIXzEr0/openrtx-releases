@@ -71,7 +71,7 @@ in this edition.
 | Firmware file | Radio | Status in this edition | qRTX |
 | --- | --- | --- | --- |
 | `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on a radio | yes |
-| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: own adjustments, first hardware test under way | yes (untested) |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: own adjustments, test package sent, not yet tested on hardware | yes (untested) |
 | `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | Untested | no |
 | `openrtx_md9600.bin` | TYT MD-9600 | Untested | no |
 | `openrtx_gd77.sgl` | Radioddity GD-77 | Untested | no |
