@@ -69,6 +69,14 @@ jobs:
         echo "qRTX candidate: version '$qv', commit $(jq -r .commit qrtx/qrtx-build-info.json)"
         [ "$fwv" = "$want" ] || { echo "::error::$FW_TAG is not built from $VERSION"; exit 1; }
         [ "$qv" = "$want" ] || { echo "::error::$QRTX_TAG is not built from $VERSION"; exit 1; }
+        # ... and from the commit the tag points to now (a tag can be moved to a new commit
+        # before the release; then older candidates with the same version must not be used)
+        for pair in "fw/build-info.json" "qrtx/qrtx-build-info.json"; do
+          src=$(jq -r .source "$pair"); built=$(jq -r .commit "$pair")
+          now=$(gh api "repos/$src/commits/$VERSION" --jq .sha)
+          echo "$src: tag $VERSION -> $now, candidate built from $built"
+          [ "$built" = "$now" ] || { echo "::error::candidate of $src is not built from the current $VERSION ($now)"; exit 1; }
+        done
 
     - name: Publish
       run: |
