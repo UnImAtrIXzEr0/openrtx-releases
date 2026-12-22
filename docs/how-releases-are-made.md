@@ -82,7 +82,7 @@ Only tags from `v1` on count, so upstream tags (`v0.x`) are never taken for a ve
 | Where | Test build (no tag) | Build of the tag `v1.0.0-beta.1` | 3 commits later |
 | --- | --- | --- | --- |
 | Radio, *Info > Build* | `1cb2c05` | `1.0.0-beta.1` | `1.0.0-beta.1+3` |
-| Radio, *About* | no version line | `1.0.0-beta.1 (1cb2c05)` | `1.0.0-beta.1+3 (abc1234)` |
+| Radio, *Info > About* | no version line | `1.0.0-beta.1 (1cb2c05)` | `1.0.0-beta.1+3 (abc1234)` |
 | USB identification (`ORTX?`) | `1cb2c05` | `1.0.0-beta.1+1cb2c05` | `1.0.0-beta.1+3.abc1234` |
 | qRTX, *Help > About* | `Test build 0bb8f4c` | `Version 1.0.0-beta.1 (build 0bb8f4c)` | `Version 1.0.0-beta.1+3 (build ...)` |
 
