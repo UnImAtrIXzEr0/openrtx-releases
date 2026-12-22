@@ -93,12 +93,16 @@ packages, so there are these kinds:
 | Tag | What it is |
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
-| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release (none yet; the first will be `v1.0.0-beta.1`). |
+| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release (none yet; the first will be `v1.0.0-beta.2`, beta.1 was a candidate only). |
 | `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. Not tested on a radio. The newest 15 are kept. |
 | `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. The newest 10 are kept. |
 
 The version numbers belong to this fork and its own line (1.0.0, 1.0.0-beta.1, ...). They are
 not versions of the official OpenRTX (which is at 0.5) or of qdmr.
+
+**Beta testers wanted.** If you try a beta, please tell us in an [issue](../../issues) whether it
+works, also if everything does: radio model and variant, the version from *Info > Build* and
+*Help > About* in qRTX, your system, and a few lines on what worked and what did not.
 
 A firmware release contains:
 
