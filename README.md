@@ -64,7 +64,7 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
 - TX power from 0.1 to 5 W, for example 100 mW next to a hotspot.
 - Scan, and up to 64 channels saved on the radio itself (*Device Memory*).
 - Signal meter and squelch in dBm, display dimming, battery display from a measured curve.
-- Menu sorted by use; PTT also works while a menu is open 🔧.
+- Menu sorted by use; PTT also works while a menu is open.
 - With [qRTX](#qrtx) over USB: codeplug, settings, full backup and restore, firmware update without
   the key combination.
 
