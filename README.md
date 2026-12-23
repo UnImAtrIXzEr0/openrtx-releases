@@ -173,6 +173,7 @@ Firmware:
 qRTX (in the [qRTX repository](https://github.com/UnImAtrIXzEr0/qRTX)):
 
 1. [Installing qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md): Linux and Windows, USB access.
+   Already installed? [Updating qRTX](https://github.com/UnImAtrIXzEr0/qRTX#updating-qrtx), step by step for Windows and Linux.
 2. [Updating the firmware with qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/firmware-update.md): download, check and write firmware.
 3. [Backup and restore](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/backup-and-restore.md): codeplug, saved channels, full device backup, calibration.
 
