@@ -87,13 +87,16 @@ LilyGO T-TWR Plus build of OpenRTX is not published here.
 
 ## Downloads
 
+**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.2](../../releases/tag/v1.0.0-beta.2)**, firmware and qRTX in one release.
+Read its notes first: they list what was tested and the known gaps.
+
 Open [Releases](../../releases). This repository publishes the firmware **and** the qRTX
 packages, so there are these kinds:
 
 | Tag | What it is |
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
-| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release (none yet; the first will be `v1.0.0-beta.2`, beta.1 was a candidate only). |
+| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release Current: [**v1.0.0-beta.2**](../../releases/tag/v1.0.0-beta.2) (the first public beta; beta.1 was a candidate only). |
 | `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. Not tested on a radio. The newest 15 are kept. |
 | `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. The newest 10 are kept. |
 
