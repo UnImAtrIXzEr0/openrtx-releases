@@ -81,7 +81,9 @@ jobs:
     - name: Publish
       run: |
         set -eu
-        cp fw/* qrtx/* all/
+        dup=$(ls fw qrtx | grep -vx 'SHA256SUMS' | sort | uniq -d | grep . || true)
+        if [ -n "$dup" ]; then echo "::error::Same file name in both candidates: $dup"; exit 1; fi
+        for f in fw/* qrtx/*; do [ "$(basename "$f")" = SHA256SUMS ] || cp "$f" all/; done
         cat fw/SHA256SUMS qrtx/SHA256SUMS > all/SHA256SUMS
         (cd all && sha256sum -c SHA256SUMS && ls -l)
         notes=$(mktemp)
