@@ -36,15 +36,52 @@ the user guides.
 
 ## What this edition adds
 
-The fork focuses on **M17 and FM** on the MD-UV3x0, on top of upstream OpenRTX:
+The fork focuses on **M17 and FM** on the MD-UV380 / MD-UV390 / RT3S, on top of upstream OpenRTX
+v0.5.0. This is the short version for 1.0.0-beta.2. The complete lists, with the test status of
+every item, are in the firmware README: [features](https://github.com/UnImAtrIXzEr0/OpenRTX#features-of-this-fork),
+[fixes](https://github.com/UnImAtrIXzEr0/OpenRTX#what-was-fixed), [test status](https://github.com/UnImAtrIXzEr0/OpenRTX#test-status-in-detail).
+🔧 = built in, but not tested on a radio yet.
 
-- M17: reflector link/unlink and station destinations from the radio, M17 messages (SMS),
-  remote callsign and position/distance display, microphone gain and filter settings.
-- FM: repeater shift in VFO, fixes for volume and channel knob.
-- Low TX power levels for hotspot use, reworked menu, display dimming.
-- Channels saved on the radio ("Device Memory").
-- USB backup/restore, device settings and firmware update with qRTX, including switching to
-  bootloader mode over USB.
+**M17**
+
+- M17 through the radio's own baseband chip, with a cleaner signal than the analog path. Measured
+  on a test bench; longer voice tests over a hotspot or repeater are still missing. The microphone
+  modification is still needed.
+- Reflectors and stations as destinations, link and unlink from the radio.
+- Messages (SMS) with templates and a stored inbox.
+- Callsign, meta text, distance and direction of the station heard, and a stored Last Heard log 🔧.
+- Microphone gain with soft limiter, voice filter, bass and treble.
+
+**FM**
+
+- Repeater shift in the VFO, by hand or by band plan.
+- DTMF with stored sequences, 1750 Hz tone burst 🔧.
+- CTCSS tail elimination, and no more gaps on a short tone loss 🔧.
+- Microphone gain for 12.5 and 25 kHz channels.
+
+**Radio and operation**
+
+- TX power from 0.1 to 5 W, for example 100 mW next to a hotspot.
+- Scan, and up to 64 channels saved on the radio itself (*Device Memory*).
+- Signal meter and squelch in dBm, display dimming, battery display from a measured curve.
+- Menu sorted by use; PTT also works while a menu is open 🔧.
+- With [qRTX](#qrtx) over USB: codeplug, settings, full backup and restore, firmware update without
+  the key combination.
+
+### What was fixed
+
+The most noticeable problems of OpenRTX v0.5.0 on these radios that are fixed here
+([full list](https://github.com/UnImAtrIXzEr0/OpenRTX#what-was-fixed)):
+
+- **M17 transmit:** lost voice frames (clicks), whistling tones from hissing sounds, carrier about
+  3 kHz off at the start (now about 1 kHz) and 330 to 380 Hz off afterwards (now within about 25 Hz).
+- **M17 receive:** no audio after joining a running transmission when its meta data changes;
+  callsign vanished at the end of the over.
+- **FM:** wrong levels after using M17 until a restart; far too much deviation on 12.5 kHz channels;
+  repeater offset lost when typing the next frequency.
+- **Radio:** distorted upper half of the volume knob, lost or late steps of the channel knob, wrong
+  signal meter, battery shown about half full when it was nearly empty, long key presses counted
+  twice in menus, *Backup & Restore* without function.
 
 | M17 receive | Destinations | SMS |
 | :---: | :---: | :---: |
@@ -70,8 +107,8 @@ in this edition.
 
 | Firmware file | Radio | Status in this edition | qRTX |
 | --- | --- | --- | --- |
-| `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on a radio | yes |
-| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: own adjustments, test package sent, not yet tested on hardware | yes (untested) |
+| `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on one RT3S with GPS | yes |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: first test by one tester, who reports a frequency several 100 Hz too low; see the [known gaps](../../releases/tag/v1.0.0-beta.2) | yes (untested) |
 | `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | Untested | no |
 | `openrtx_md9600.bin` | TYT MD-9600 | Untested | no |
 | `openrtx_gd77.sgl` | Radioddity GD-77 | Untested | no |
