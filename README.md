@@ -238,3 +238,241 @@ and come **without any warranty**; see the GPL for details.
 
 "OpenRTX", "M17", "TYT", "Retevis" and other names are used only to describe compatibility; this
 project is not affiliated with or endorsed by their owners.
+
+---
+
+<!-- German version of the text above. Change both together. -->
+
+# Deutsch: OpenRTX-Fork von DB2OE, Firmware und qRTX für RT3S und MD-380
+
+Fertige **Firmware** für TYT MD-UV380 / MD-UV390, Retevis RT3S, TYT MD-380 / MD-390 und Retevis RT3,
+und **qRTX**, die passende Programmiersoftware für Linux und Windows (noch nicht für die
+MD-380-Familie). Beide werden automatisch aus den Forks
+[UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX) und
+[UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX) gebaut und hier zusammen mit den
+Anleitungen veröffentlicht.
+
+Die Demo oben wurde im Emulator von OpenRTX (1.0.0-beta.3) mit simuliertem M17-Verkehr aufgenommen
+(Rufzeichen außer DB2OE sind erfunden). Das ganze Video:
+[openrtx-db2oe-demo.mp4](assets/openrtx-db2oe-demo.mp4) (4 Minuten).
+
+> [!IMPORTANT]
+> **Inoffizielle Builds eines Forks.** Das sind private Builds von Dennis, DB2OE. Es sind **keine**
+> Versionen des [OpenRTX-Projekts](https://github.com/OpenRTX/OpenRTX) oder von
+> [qdmr](https://github.com/hmatuschek/qdmr), und diese Projekte unterstützen sie nicht. Bitte melde
+> Probleme mit diesen Builds nicht dort, sondern als [Issue in diesem Repository](../../issues).
+
+> [!WARNING]
+> **Nur für den Amateurfunk.** Zum Senden brauchst du eine Amateurfunkzulassung. Die Software kommt
+> **ohne jede Gewährleistung** (siehe [Lizenz](#lizenz)), du flashst auf eigene Gefahr. Hebe die
+> Firmware-Datei des Herstellers auf, bevor du anfängst.
+
+## Inhalt
+
+- [Was diese Ausgabe mitbringt](#was-diese-ausgabe-mitbringt)
+- [qRTX, die Programmiersoftware](#qrtx-die-programmiersoftware)
+- [Unterstützte Funkgeräte](#unterstützte-funkgeräte)
+- [Herunterladen](#herunterladen)
+- [Anleitungen](#anleitungen)
+- [Quellcode](#quellcode)
+- [Danksagung](#danksagung)
+- [Lizenz](#lizenz)
+
+## Was diese Ausgabe mitbringt
+
+Der Fork konzentriert sich auf **M17 und FM** auf MD-UV380 / MD-UV390 / RT3S und seit 1.0.0-beta.3 auch
+auf MD-380 / MD-390 / RT3, aufbauend auf OpenRTX v0.5.0. Das hier ist die Kurzfassung für 1.0.0-beta.3.
+Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README der Firmware:
+[Funktionen](https://github.com/UnImAtrIXzEr0/OpenRTX#funktionen-dieses-forks),
+[Behobenes](https://github.com/UnImAtrIXzEr0/OpenRTX#was-behoben-wurde),
+[Teststand](https://github.com/UnImAtrIXzEr0/OpenRTX#teststand).
+🔧 = eingebaut, aber noch nicht am Funkgerät getestet.
+
+**M17**
+
+- M17 über den eigenen Basisbandchip des Funkgeräts, mit saubererem Signal als über den analogen Weg.
+  Am Messplatz gemessen, längere Sprachtests über Hotspot oder Relais fehlen noch.
+- Kein Hardware-Umbau nötig: getestet an einem nicht umgebauten MD-380, am RT3S bisher nur mit einem
+  umgebauten Gerät.
+- Reflektoren und Stationen als Ziele, Verbinden und Trennen am Funkgerät.
+- Nachrichten (SMS) mit Vorlagen und gespeichertem Eingang.
+- Rufzeichen, Meta-Text, Entfernung und Richtung der gehörten Station, dazu eine gespeicherte
+  Last-Heard-Liste 🔧.
+- Mikrofonverstärkung mit weichem Begrenzer, Sprachfilter, Bässe und Höhen.
+
+**FM**
+
+- Relaisablage im VFO, von Hand oder nach Bandplan.
+- DTMF mit gespeicherten Folgen, 1750-Hz-Rufton 🔧.
+- Unterdrückung des Rauschens am Ende (CTCSS), keine Lücken mehr bei kurzem Tonausfall 🔧.
+- Mikrofonverstärkung für Kanäle mit 12,5 und 25 kHz.
+
+**Funkgerät und Bedienung**
+
+- Sendeleistung von 0,1 bis 5 W, zum Beispiel 100 mW neben einem Hotspot.
+- Suchlauf und bis zu 64 am Funkgerät gespeicherte Kanäle (*Device Memory*).
+- Signalanzeige und Rauschsperre in dBm, Display-Dimmung, Batterieanzeige nach gemessener Kurve.
+- Menü nach Häufigkeit sortiert, die PTT funktioniert auch bei offenem Menü.
+- MD-380 / MD-390 / RT3 haben dieselben Funktionen außer GPS.
+- Mit [qRTX](#qrtx-die-programmiersoftware) über USB (noch nicht bei der MD-380-Familie): Codeplug,
+  Einstellungen, Vollsicherung und Wiederherstellung, Firmware-Update ohne Tastenkombination.
+
+### Behobene Fehler
+
+Die auffälligsten Probleme von OpenRTX v0.5.0 auf diesen Funkgeräten, die hier behoben sind
+([vollständige Liste](https://github.com/UnImAtrIXzEr0/OpenRTX#was-behoben-wurde)):
+
+- **M17 senden:** fehlende Sprachrahmen (Knackser), Pfeiftöne durch Zischlaute, Träger am Anfang etwa
+  3 kHz daneben (jetzt etwa 1 kHz) und danach 330 bis 380 Hz daneben (jetzt innerhalb von etwa 25 Hz).
+- **M17 empfangen:** kein Ton beim Einstieg in eine laufende Aussendung, wenn sich deren Meta-Daten
+  ändern; das Rufzeichen verschwand am Ende des Durchgangs.
+- **FM:** falsche Pegel nach M17-Betrieb bis zum Neustart; viel zu großer Hub auf 12,5-kHz-Kanälen;
+  Relaisablage ging beim Eintippen der nächsten Frequenz verloren.
+- **Funkgerät:** verzerrte obere Hälfte des Lautstärkeknopfs, verlorene oder verspätete Rasten des
+  Kanalknopfs, falsche Signalanzeige, Batterie als halb voll angezeigt, obwohl sie fast leer war,
+  doppelt gezählte lange Tastendrücke im Menü, *Backup & Restore* ohne Funktion.
+
+Die Animationen oben zeigen M17-Empfang, Ziele, SMS, Senden, den Nachrichtentest über ECHO und die
+Einstellungen.
+
+## qRTX, die Programmiersoftware
+
+[**qRTX**](https://github.com/UnImAtrIXzEr0/qRTX) ist die passende Programmiersoftware (Linux und
+Windows): Codeplug, M17-Reflektoren und Stationen, Geräteeinstellungen, Sicherungen und
+Firmware-Updates über USB. Es ist ein eigenes Projekt mit eigenem Repository, Bildern und
+Anleitungen: siehe die [README von qRTX](https://github.com/UnImAtrIXzEr0/qRTX#deutsch-qrtx). Die
+fertigen Pakete werden hier neben der Firmware veröffentlicht (siehe [Herunterladen](#herunterladen)).
+
+## Unterstützte Funkgeräte
+
+Jedes Firmware-Release enthält Builds für alle Funkgeräte, die OpenRTX unterstützt, aus demselben
+automatischen Build und demselben Quellcode. Entwickelt und getestet werden die Änderungen dieser
+Ausgabe auf **MD-UV3x0** und **MD-380**. Die anderen Builds bekommen sie ebenfalls, aber niemand hat sie
+in dieser Ausgabe an einem Funkgerät getestet.
+
+| Firmware-Datei | Funkgerät | Stand in dieser Ausgabe | qRTX |
+| --- | --- | --- | --- |
+| `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (mit oder ohne GPS) | **Getestet** an einem RT3S mit GPS | ja |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimentell**: erster Test durch einen Tester, der eine um einige 100 Hz zu tiefe Frequenz meldet, siehe die [bekannten Lücken](../../releases/tag/v1.0.0-beta.3) | ja (ungetestet) |
+| `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | **Getestet** an einem UHF-MD-380 ohne Hardware-Umbau; VHF-Geräte, MD-390 und RT3 nicht getestet | noch nicht |
+| `openrtx_md9600.bin` | TYT MD-9600 | Ungetestet | nein |
+| `openrtx_gd77.sgl` | Radioddity GD-77 | Ungetestet | nein |
+| `openrtx_dm1801.sgl` | Baofeng DM-1801 | Ungetestet | nein |
+| `openrtx_mod17.bin` | M17 Project Module17 | Ungetestet | nein |
+| `openrtx_cs7000.bin`, `.dfu` | Connect Systems CS7000 | Ungetestet | nein |
+| `openrtx_cs7000p.bin`, `.dfu` | Connect Systems CS7000 Plus | Ungetestet | nein |
+| `openrtx_rt4d.bin` | Radtel RT-4D | Ungetestet | nein |
+
+Für die ungetesteten Geräte nimm besser die
+[offiziellen OpenRTX-Versionen](https://github.com/OpenRTX/OpenRTX/releases). Wenn du trotzdem eines
+ausprobierst, schreib uns bitte in einem [Issue](../../issues), wie es lief. Der Build für das
+LilyGO T-TWR Plus wird hier nicht veröffentlicht.
+
+## Herunterladen
+
+**Aktuelle Beta: [OpenRTX DB2OE edition 1.0.0-beta.3](../../releases/tag/v1.0.0-beta.3)**, Firmware und
+qRTX in einem Release. Lies zuerst die Hinweise dazu: Dort steht, was getestet wurde und was bekannt
+fehlt.
+
+Öffne [Releases](../../releases). Dieses Repository veröffentlicht die Firmware **und** die Pakete von
+qRTX, deshalb gibt es diese Arten:
+
+| Tag | Was es ist |
+| --- | --- |
+| `vX.Y.Z` | Stabile Version der **DB2OE Edition**, am Funkgerät getestet (noch keine). Firmware und qRTX in einem Release mit gleicher Version. |
+| `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.3**](../../releases/tag/v1.0.0-beta.3) (die erste öffentliche Beta war beta.2). |
+| `test-<Datum>-<Commit>` (Vorabversion) | **Firmware**, nach jedem erfolgreichen Build des Integrationszweigs automatisch gebaut. Nicht am Funkgerät getestet. Die neuesten 15 bleiben erhalten. |
+| `qrtx-test-<Datum>-<Commit>` (Vorabversion) | **qRTX** für Linux (AppImage) und Windows (zip), automatisch gebaut. Die neuesten 10 bleiben erhalten. |
+
+Die Versionsnummern gehören zu diesem Fork und seiner eigenen Reihe (1.0.0, 1.0.0-beta.1, ...). Es sind
+keine Versionen des offiziellen OpenRTX (dort 0.5) oder von qdmr.
+
+**Beta-Tester gesucht.** Wenn du eine Beta ausprobierst, schreib uns bitte in einem
+[Issue](../../issues), ob sie funktioniert, auch wenn alles klappt: Modell und Ausführung des
+Funkgeräts, die Version aus *Info > Build* und *Help > About* in qRTX, dein System und ein paar Zeilen
+dazu, was ging und was nicht.
+
+Ein Firmware-Release enthält:
+
+| Datei | Zweck |
+| --- | --- |
+| `openrtx_mduv3x0.bin` | Firmware für MD-UV380 / MD-UV390 / RT3S (Update-Format von TYT). |
+| `openrtx_md3x0.bin` | Firmware für MD-380 / MD-390 / RT3 (Update-Format von TYT). |
+| `openrtx_<Gerät>.*` | Die übrigen Builds, siehe [Unterstützte Funkgeräte](#unterstützte-funkgeräte). |
+| `SHA256SUMS` | Prüfsummen. qRTX prüft sie automatisch und lehnt eine Datei ab, die nicht passt. |
+| `build-info.json` | Quell-Repository, genauer Commit, Datum und Build-Protokoll. |
+
+Ein qRTX-Release enthält `qRTX-x86_64.AppImage`, `qRTX-linux-x86_64.tar.gz` (AppImage mit udev-Regeln
+und Anleitung), `qRTX-windows-x64.zip`, `SHA256SUMS` und `build-info.json`.
+
+qRTX findet und lädt neue Firmware selbst aus diesem Repository
+(*Radio > Firmware Library... > Download...*), ein GitHub-Konto ist nicht nötig.
+
+## Anleitungen
+
+Die Anleitungen sind auf Englisch. Firmware:
+
+1. [Erstinstallation](docs/first-installation.md): Umstieg von der Firmware von TYT / Retevis.
+2. [Bootloader-Modus](docs/bootloader-mode.md): über USB aus qRTX oder mit den Tasten.
+3. [Flashen mit radio_tool](docs/flash-with-radio_tool.md): ohne qRTX, auf der Kommandozeile.
+4. [Fehlersuche](docs/troubleshooting.md) und wie du ein Problem meldest.
+5. [Kurzreferenz](docs/quick-reference.md): alle Tasten, Kurzbefehle und Einstellungen am Funkgerät.
+6. [Wie Releases entstehen](docs/how-releases-are-made.md): für Betreuer, Test-Builds und stabile
+   Versionen.
+
+qRTX (im [Repository von qRTX](https://github.com/UnImAtrIXzEr0/qRTX)):
+
+1. [qRTX installieren](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md): Linux und
+   Windows, USB-Zugriff. Schon installiert?
+   [qRTX aktualisieren](https://github.com/UnImAtrIXzEr0/qRTX#qrtx-aktualisieren), Schritt für Schritt
+   für Windows und Linux, auf Deutsch.
+2. [Firmware mit qRTX aktualisieren](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/firmware-update.md):
+   herunterladen, prüfen und schreiben.
+3. [Sichern und Wiederherstellen](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/backup-and-restore.md):
+   Codeplug, gespeicherte Kanäle, Vollsicherung, Kalibrierung.
+
+**Der Bootloader-Modus in einem Satz:** Funkgerät aus, **PTT** und die **Taste über der PTT** halten,
+einschalten. Die LED blinkt rot/grün, das Display bleibt dunkel. Läuft diese Firmware schon, kann qRTX
+auch über USB umschalten (du bestätigst mit **ENT** am Funkgerät).
+
+## Quellcode
+
+Jedes Release nennt seinen genauen Quell-Commit in `build-info.json` und in den Hinweisen und verlinkt
+das Build-Protokoll. Der vollständige zugehörige Quellcode steht in den öffentlichen Forks:
+
+| Teil | Quelle dieser Builds | Ursprung |
+| --- | --- | --- |
+| Firmware | [UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX) | [OpenRTX/OpenRTX](https://github.com/OpenRTX/OpenRTX) |
+| qRTX | [UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX) | [hmatuschek/qdmr](https://github.com/hmatuschek/qdmr) |
+
+## Danksagung
+
+Diese Ausgabe gibt es nur dank der Arbeit anderer. Danke an:
+
+- **Das OpenRTX-Team**: Niccolò Izzo IU2KIN, Silvano Seva IU2KWO, Federico Amedeo Izzo IU2NUO,
+  Frederik Saraci IU2NRO, und alle
+  [Mitwirkenden an OpenRTX](https://github.com/OpenRTX/OpenRTX/graphs/contributors) (zum Beispiel
+  Joseph Stephen VK7JS für die Sprachansagen).
+- **Hannes Matuschek, DM3MAT**, Autor von [qdmr](https://github.com/hmatuschek/qdmr), auf dem qRTX
+  beruht, und alle Mitwirkenden an qdmr.
+- **Wojciech Kaczmarski, SP5WWP**, und das [M17 Project](https://m17project.org) für das offene
+  M17-Protokoll.
+- **David Rowe, VK5DGR**, und Mitwirkende für [Codec 2](https://github.com/drowe67/codec2), den
+  Sprachcodec von M17.
+- **Travis Goodspeed** und die Mitwirkenden an
+  [md380tools](https://github.com/travisgoodspeed/md380tools) für das Reverse Engineering dieser
+  Funkgeräte.
+- **Roger Clark** und OpenGD77, das OpenRTX inspiriert hat.
+- **[radio_tool](https://github.com/v0l/radio_tool)** (v0l und Mitwirkende) für das Firmware-Format von
+  TYT und den Ablauf beim Flashen, den qRTX nutzt.
+- **Pete Batard** für [libwdi](https://github.com/pbatard/libwdi), das den WinUSB-Treiber installiert.
+
+## Lizenz
+
+Beide Programme sind freie Software unter der **GNU General Public License, Version 3 oder später**, und
+kommen **ohne jede Gewährleistung**. Die README und die Anleitungen in diesem Repository stehen unter
+GPL-3.0, siehe [LICENSE](LICENSE). Welche Teile unter anderen Lizenzen stehen, listet der englische Text
+oben unter [License](#license) auf. Er ist maßgeblich.
+
+„OpenRTX“, „M17“, „TYT“, „Retevis“ und andere Namen dienen nur dazu, die Kompatibilität zu
+beschreiben. Dieses Projekt ist nicht mit den Inhabern verbunden und wird nicht von ihnen unterstützt.
