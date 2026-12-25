@@ -2,7 +2,7 @@
 
 All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390 / RT3S** and the
 **MD-380 / MD-390 / RT3**. Derived from the source code of 1.0.0-beta.3
-(25 Dec 2026): older versions differ in some places.
+and unchanged in 1.0.0-beta.4 (25 Dec 2026): older versions differ in some places.
 
 🔧 = built in, not reported as tested on a radio yet.
 
