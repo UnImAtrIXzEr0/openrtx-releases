@@ -20,7 +20,9 @@ Coming from the vendor firmware, qRTX cannot switch the radio to bootloader mode
 cannot save the firmware that is on it. It says so and asks you to continue without a backup and
 to start [bootloader mode](bootloader-mode.md) with the buttons. That is expected the first time.
 
-Use `openrtx_mduv3x0.bin` for the MD-UV380, MD-UV390 and RT3S (with or without GPS).
+Use `openrtx_mduv3x0.bin` for the MD-UV380, MD-UV390 and RT3S (with or without GPS), and
+`openrtx_md3x0.bin` for the MD-380, MD-390 and RT3. Writing over the original firmware of an MD-380
+with qRTX (from 1.0.0-beta.4 on) has not been tested yet.
 
 ## Right after the first start
 
