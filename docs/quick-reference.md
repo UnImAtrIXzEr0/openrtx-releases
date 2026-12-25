@@ -1,0 +1,224 @@
+# Quick reference: keys and settings
+
+All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390 / RT3S** and the
+**MD-380 / MD-390 / RT3**. Derived from the source code of firmware commit `1cfcc94f`
+(25 Dec 2026), after 1.0.0-beta.2: older versions differ in some places.
+
+🔧 = built in, not reported as tested on a radio yet.
+
+## Controls
+
+| Name used here | Control |
+| --- | --- |
+| **green / red** | menu, OK / back, cancel |
+| **▲ ▼** | arrow keys |
+| **knob** | channel knob on top |
+| **MONI** | lower side button (below PTT, marked "M") |
+| **F1** | upper side button (above PTT) |
+
+"Long" means holding the key for at least 0.7 seconds.
+
+## Keys on the main screen
+
+| Key | Function |
+| --- | --- |
+| green | open the menu |
+| red | switch between VFO and channels |
+| ▲ ▼ or knob | change frequency (VFO) or channel |
+| digits (VFO only) | enter a frequency, RX first, then TX. Green confirms, ▲ ▼ switches between RX and TX |
+| `*` short | start the scan; any key or PTT ends it |
+| `*` long | open Save Channel (save the channel on the radio) |
+| any key in standby | only wakes the display (except MONI) |
+
+**FM only**
+
+| Key | Function |
+| --- | --- |
+| hold F1 | open the squelch (monitor) 🔧 |
+| PTT, then hold F1 | 1750 Hz tone burst 🔧 |
+| hold `#`, then PTT | 1750 Hz tone burst 🔧 |
+| PTT + digits, `*`, `#` | DTMF; green = A, ▲ = B, ▼ = C, red = D |
+| PTT + MONI + 1 to 4 | send a stored DTMF sequence |
+
+**M17 only**
+
+| Key | Function |
+| --- | --- |
+| `#` | enter the destination callsign. Green confirms, `#` again sets the destination to everyone |
+| F1 + knob | step through the destinations: everyone, reflectors, UNLINK, INFO, ECHO 🔧 |
+| red or F1 | put the display of the station heard aside |
+| green on a new message | open the message; any other key closes the notice |
+
+## Quick menu (hold MONI)
+
+Hold MONI briefly and the menu stays open while you press it. Hold it long and the menu latches; it
+closes with the next press of MONI or with PTT (latching can be turned off with
+*Accessibility > Macro Latch*).
+
+| Key | FM | M17 |
+| :---: | --- | --- |
+| 1 | CTCSS: off, RX, TX, TX+RX | UNLINK: disconnect the reflector |
+| 2 | next lower CTCSS tone | INFO: ask for the status |
+| 3 | next higher CTCSS tone | ECHO: echo test |
+| 4 | bandwidth 12.5 / 25 kHz | back to the previous destination |
+| 5 | switch FM / M17 | switch FM / M17 |
+| 6 | next higher TX power | same |
+| 7 / 8 | display darker / brighter | same |
+| 9 | key lock on / off | same |
+| ▲ ▼ or knob | squelch tighter / looser | no effect on M17 |
+
+UNLINK, INFO and ECHO apply to the next transmission only, then the old destination returns. On the
+MD-380 the squelch follows the position of the knob.
+
+## Keys in the menus
+
+| Key | Function |
+| --- | --- |
+| ▲ ▼ | select a line |
+| knob | change the value in `< >` at once; in lists without values, select a line |
+| green | open, or start text input |
+| red | back |
+| PTT | close the menu and transmit at once (not on the Test Page) |
+
+**Text input:** press keys repeatedly as on an old mobile phone, ▲ or ▼ deletes the last character,
+green saves, red discards. `0` = space, `*` = hyphen and slash.
+
+**Sending a message:** type the text, green opens the actions, green again sends. Template and
+recipient can be chosen there too.
+
+**Keys in lists**
+
+| List | Key | Function |
+| --- | --- | --- |
+| Last Heard | green short / long | set as destination / save under *Stations* |
+| Last Heard | `#` | details on / off |
+| Destinations | `#` short / long | switch Reflectors / Stations / delete a saved station |
+| Save Channel | `#` long | clear the slot |
+
+## Main menu
+
+Entries without effect in the current mode are hidden.
+
+| Entry | Function |
+| --- | --- |
+| Channel Setup | settings of the current channel or VFO |
+| Destinations (M17) | choose the destination: reflectors and stations |
+| Messages (M17) | read, write and answer messages |
+| Last Heard (M17) | stations heard, kept after switching off 🔧 |
+| Channels | channels of the selected bank |
+| Memory Banks | select a channel bank, also *Device Memory* |
+| Scan | scan the bank, or the amateur band in the VFO |
+| Save Channel | save the current setup in one of 64 slots on the radio |
+| GPS | position and satellites (only with a GPS module) |
+| Settings | radio settings, see below |
+| Info | version, hardware data, Test Page, About |
+
+### Channel Setup
+
+| Entry | Values | Function |
+| --- | --- | --- |
+| Mode | FM, M17 | operating mode |
+| Power | 0.1 / 0.2 / 0.5 / 1 / 2.5 / 5 W | transmit power |
+| Squelch (FM) | OFF, -124 to -55 dBm | level at which the squelch opens |
+| Offset | in kHz | repeater shift, `#` or `*` changes the sign. Grey in the VFO while *Auto Shift* is on |
+| Reverse | On, Off | swap RX and TX frequency |
+| CTCSS (FM) | OFF, TX, RX, TX+RX | send the tone, check it, or both |
+| RX Tone / TX Tone (FM) | 67.0 to 254.1 Hz | separate CTCSS tones for receive and transmit |
+| Bandwidth (FM) | 12.5 / 25 kHz | narrow or wide FM |
+| CAN (M17) | 0 to 15 | channel access number, similar to the DMR colour code |
+
+On channels of the *Device Memory*, changes are saved when you leave the menu, except Reverse.
+
+## Settings
+
+"Default" is the value after *Default Settings*.
+
+### Display
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| Brightness | 5 to 100 | 100 | brightness |
+| Standby Level | Off, 5 to 100 | Off | brightness in standby |
+| Standby Timer | OFF, 5 s to 1 h | 30 s | time until standby |
+| Standby LED | On, Off | On | green flash when idle |
+| Battery | Percent, Icon, Icon + No. | Percent | battery display |
+
+### Radio
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| Step | 1 to 100 kHz | 12.5 kHz | step in the VFO and for the scan |
+| Auto Shift | R1 EU, R2 US, R3 VK, OFF | R1 EU | repeater shift in the VFO from the band plan |
+| TX Timeout | OFF, 30 s to 15 min | 3 min | ends transmissions that are too long |
+| Tail Elim. (FM) | Off, 120, 180, 240 | Off | with CTCSS, removes the noise at the end of an over (phase shift in degrees) |
+
+### Audio > Microphone
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| Gain NFM (FM) | 0 to -15 dB | -9 dB | microphone level at 12.5 kHz |
+| Gain FM (FM) | 0 to -15 dB | -6 dB | microphone level at 25 kHz |
+| Gain M17 (M17) | 6 to 42 dB | RT3S 36, MD-380 30 dB | microphone gain |
+| Filter M17 (M17) | On, Off | Off | voice filter, 150 Hz to 3.2 kHz |
+| Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when transmitting |
+| Pre-emph (FM) | double, single, OFF (MD-380: ON, OFF) | single / ON | treble boost when transmitting, single is normal |
+| Compressor (FM) | On, Off | Off | raises quiet speech |
+| Comp Point (FM) | 0 to 15 | 11 | operating point of the compressor, for experiments |
+| Mic AGC (FM) | On, Off | Off | automatic microphone level, not on the MD-380 |
+| AGC Level (FM) | 1 to 8 | 4 | target level of the Mic AGC, not on the MD-380 |
+
+### Audio > Speaker
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| Level M17 (M17) | 0 to +15 dB | 0 dB | louder M17 receive audio |
+| Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when receiving |
+| De-emph (FM) | On, Off | On | normal treble cut when receiving, not on the MD-380 |
+
+### M17 (shown in M17 only)
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| Callsign | text | N0CALL | **your own callsign, set this first** |
+| Locator | e.g. JO31AA | empty | your own location |
+| Send Locator | On, Off | Off | send the location without GPS |
+| Meta Text | up to 52 characters | empty | text sent along with your voice |
+| CAN RX Check | On, Off | Off | hear only stations with the same CAN |
+
+### More
+
+| Entry | Values | Default | Function |
+| --- | --- | --- | --- |
+| FM > DTMF Mem 1 to 4 | up to 16 characters | empty | DTMF sequences. ▲ = A to D, ▼ = delete |
+| GPS > GPS Enabled | On, Off | Off | turn GPS on |
+| GPS > GPS Set Time | On, Off | Off | set the clock from GPS |
+| Time & Date | | UTC | knob = time zone in half hours, green = date and time |
+| Accessibility > Voice | Off, Beep, 1 to 3 | Off | key beeps or spoken prompts, 3 = most detailed |
+| Accessibility > Phonetic | On, Off | Off | spell with the phonetic alphabet |
+| Accessibility > Macro Latch | On, Off | On | quick menu latches when MONI is held long |
+| Default Settings | | | resets settings and VFO, including the callsign. Press green twice |
+
+With Voice 1 to 3, F1 short repeats the last prompt and F1 long reads out the channel on the main
+screen. F1 then no longer works as monitor.
+
+## Info > Test Page
+
+Shows live values such as receive level, M17 error rate, battery and temperature. *Test Signal*
+selects a test signal for the next transmission. PTT is blocked on the Test Page, so go back to the
+main screen first. The test signal turns off after one transmission or five minutes.
+
+## Keys held while switching on
+
+| Keys | Function |
+| --- | --- |
+| PTT + upper side button | [bootloader mode](bootloader-mode.md) for flashing, the LED blinks red and green |
+| `#` | spoken prompts at level 3, if they were off or set to Beep |
+
+## Status LED
+
+| LED | Meaning |
+| --- | --- |
+| green | receiving |
+| short green flash | idle (*Standby LED*) |
+| green and red together | FM: signal without the right CTCSS tone. M17 transmit: microphone strongly overdriven |
+| red | transmitting |
