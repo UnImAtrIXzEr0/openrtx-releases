@@ -119,6 +119,7 @@ tags and their names need the maintainer's OK.
    `SHA256SUMS`. A beta is marked as pre-release, a stable version as latest release. It refuses
    to overwrite an existing release.
 7. Update the table under *Downloads* in the README if needed.
+   The README is English with the German version below it: change both.
 
 The firmware's `build-info.json` keeps its name (qRTX reads it); qRTX's is
 `qrtx-build-info.json`.
