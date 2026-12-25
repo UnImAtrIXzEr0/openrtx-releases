@@ -167,7 +167,8 @@ Firmware:
 2. [Bootloader mode](docs/bootloader-mode.md): over USB from qRTX or with the buttons.
 3. [Flashing with radio_tool](docs/flash-with-radio_tool.md): without qRTX, from the command line.
 4. [Troubleshooting](docs/troubleshooting.md) and how to report a problem.
-5. [How releases are made](docs/how-releases-are-made.md): for maintainers, test builds and
+5. [Quick reference](docs/quick-reference.md): all keys, shortcuts and settings on the radio.
+6. [How releases are made](docs/how-releases-are-made.md): for maintainers, test builds and
    stable releases.
 
 qRTX (in the [qRTX repository](https://github.com/UnImAtrIXzEr0/qRTX)):
