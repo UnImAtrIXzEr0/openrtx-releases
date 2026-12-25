@@ -1,7 +1,8 @@
-# OpenRTX Fork by DB2OE: firmware and qRTX for the MD-UV3x0 / RT3S
+# OpenRTX Fork by DB2OE: firmware and qRTX for the RT3S and MD-380
 
-Ready-to-use **firmware** for the TYT MD-UV380 / MD-UV390 and Retevis RT3S, and **qRTX**, the
-matching programming software for Linux and Windows. Both are built automatically from the forks
+Ready-to-use **firmware** for the TYT MD-UV380 / MD-UV390, Retevis RT3S, TYT MD-380 / MD-390 and
+Retevis RT3, and **qRTX**, the matching programming software for Linux and Windows (not for the
+MD-380 family yet). Both are built automatically from the forks
 [UnImAtrIXzEr0/OpenRTX](https://github.com/UnImAtrIXzEr0/OpenRTX) and
 [UnImAtrIXzEr0/qRTX](https://github.com/UnImAtrIXzEr0/qRTX), and published here together with
 the user guides.
@@ -36,8 +37,9 @@ the user guides.
 
 ## What this edition adds
 
-The fork focuses on **M17 and FM** on the MD-UV380 / MD-UV390 / RT3S, on top of upstream OpenRTX
-v0.5.0. This is the short version for 1.0.0-beta.2. The complete lists, with the test status of
+The fork focuses on **M17 and FM** on the MD-UV380 / MD-UV390 / RT3S and, since
+1.0.0-beta.3, the MD-380 / MD-390 / RT3, on top of upstream OpenRTX v0.5.0. This is the short
+version for 1.0.0-beta.3. The complete lists, with the test status of
 every item, are in the firmware README: [features](https://github.com/UnImAtrIXzEr0/OpenRTX#features-of-this-fork),
 [fixes](https://github.com/UnImAtrIXzEr0/OpenRTX#what-was-fixed), [test status](https://github.com/UnImAtrIXzEr0/OpenRTX#test-status-in-detail).
 🔧 = built in, but not tested on a radio yet.
@@ -45,8 +47,9 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
 **M17**
 
 - M17 through the radio's own baseband chip, with a cleaner signal than the analog path. Measured
-  on a test bench; longer voice tests over a hotspot or repeater are still missing. The microphone
-  modification is still needed.
+  on a test bench; longer voice tests over a hotspot or repeater are still missing.
+- No hardware modification needed: tested on an unmodified MD-380, on the RT3S so far only with a
+  modified radio.
 - Reflectors and stations as destinations, link and unlink from the radio.
 - Messages (SMS) with templates and a stored inbox.
 - Callsign, meta text, distance and direction of the station heard, and a stored Last Heard log 🔧.
@@ -64,8 +67,9 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
 - TX power from 0.1 to 5 W, for example 100 mW next to a hotspot.
 - Scan, and up to 64 channels saved on the radio itself (*Device Memory*).
 - Signal meter and squelch in dBm, display dimming, battery display from a measured curve.
-- Menu sorted by use; PTT also works while a menu is open 🔧.
-- With [qRTX](#qrtx) over USB: codeplug, settings, full backup and restore, firmware update without
+- Menu sorted by use; PTT also works while a menu is open.
+- The MD-380 / MD-390 / RT3 has the same functions except GPS.
+- With [qRTX](#qrtx) over USB (not on the MD-380 family yet): codeplug, settings, full backup and restore, firmware update without
   the key combination.
 
 ### What was fixed
@@ -102,14 +106,14 @@ Its ready-to-run packages are published here, next to the firmware (see [Downloa
 
 Every firmware release contains builds for all radios that OpenRTX supports, made by the same
 automatic build from the same source. The changes of this edition are developed and tested
-mainly on the **MD-UV3x0**; the other builds get them too, but nobody has tested them on a radio
+on the **MD-UV3x0** and the **MD-380**; the other builds get them too, but nobody has tested them on a radio
 in this edition.
 
 | Firmware file | Radio | Status in this edition | qRTX |
 | --- | --- | --- | --- |
 | `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on one RT3S with GPS | yes |
-| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: first test by one tester, who reports a frequency several 100 Hz too low; see the [known gaps](../../releases/tag/v1.0.0-beta.2) | yes (untested) |
-| `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | Untested | no |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: first test by one tester, who reports a frequency several 100 Hz too low; see the [known gaps](../../releases/tag/v1.0.0-beta.3) | yes (untested) |
+| `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | **Tested** on one UHF MD-380 without hardware modification; VHF units, MD-390 and RT3 not tested | not yet |
 | `openrtx_md9600.bin` | TYT MD-9600 | Untested | no |
 | `openrtx_gd77.sgl` | Radioddity GD-77 | Untested | no |
 | `openrtx_dm1801.sgl` | Baofeng DM-1801 | Untested | no |
@@ -124,7 +128,7 @@ LilyGO T-TWR Plus build of OpenRTX is not published here.
 
 ## Downloads
 
-**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.2](../../releases/tag/v1.0.0-beta.2)**, firmware and qRTX in one release.
+**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.3](../../releases/tag/v1.0.0-beta.3)**, firmware and qRTX in one release.
 Read its notes first: they list what was tested and the known gaps.
 
 Open [Releases](../../releases). This repository publishes the firmware **and** the qRTX
@@ -133,7 +137,7 @@ packages, so there are these kinds:
 | Tag | What it is |
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
-| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release Current: [**v1.0.0-beta.2**](../../releases/tag/v1.0.0-beta.2) (the first public beta; beta.1 was a candidate only). |
+| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.3**](../../releases/tag/v1.0.0-beta.3) (the first public beta was beta.2). |
 | `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. Not tested on a radio. The newest 15 are kept. |
 | `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. The newest 10 are kept. |
 
@@ -148,7 +152,8 @@ A firmware release contains:
 
 | File | Use |
 | --- | --- |
-| `openrtx_mduv3x0.bin` | Firmware for the MD-UV380 / MD-UV390 / RT3S (TYT update format). **This is the one for your radio.** |
+| `openrtx_mduv3x0.bin` | Firmware for the MD-UV380 / MD-UV390 / RT3S (TYT update format). |
+| `openrtx_md3x0.bin` | Firmware for the MD-380 / MD-390 / RT3 (TYT update format). |
 | `openrtx_<radio>.*` | The other builds, see [Supported radios](#supported-radios). |
 | `SHA256SUMS` | Checksums. qRTX checks them automatically and refuses a file that does not match. |
 | `build-info.json` | Source repository, exact commit, date and build log. |
@@ -174,6 +179,7 @@ Firmware:
 qRTX (in the [qRTX repository](https://github.com/UnImAtrIXzEr0/qRTX)):
 
 1. [Installing qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/install.md): Linux and Windows, USB access.
+   Already installed? [Updating qRTX](https://github.com/UnImAtrIXzEr0/qRTX#updating-qrtx), step by step for Windows and Linux.
 2. [Updating the firmware with qRTX](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/firmware-update.md): download, check and write firmware.
 3. [Backup and restore](https://github.com/UnImAtrIXzEr0/qRTX/blob/main/doc/guide/backup-and-restore.md): codeplug, saved channels, full device backup, calibration.
 
