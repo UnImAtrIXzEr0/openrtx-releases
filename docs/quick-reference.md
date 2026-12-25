@@ -13,7 +13,7 @@ All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390
 | **green / red** | menu, OK / back, cancel |
 | **▲ ▼** | arrow keys |
 | **knob** | channel knob on top |
-| **MONI** | lower side button (below PTT, marked "M") |
+| **MACRO** | macro key: lower side button (below PTT, marked "M"; "MONI" in the OpenRTX source) |
 | **F1** | upper side button (above PTT) |
 
 "Long" means holding the key for at least 0.7 seconds.
@@ -28,7 +28,7 @@ All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390
 | digits (VFO only) | enter a frequency, RX first, then TX. Green confirms, ▲ ▼ switches between RX and TX |
 | `*` short | start the scan; any key or PTT ends it |
 | `*` long | open Save Channel (save the channel on the radio) |
-| any key in standby | only wakes the display (except MONI) |
+| any key in standby | only wakes the display (except MACRO) |
 
 **FM only**
 
@@ -38,7 +38,7 @@ All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390
 | PTT, then hold F1 | 1750 Hz tone burst 🔧 |
 | hold `#`, then PTT | 1750 Hz tone burst 🔧 |
 | PTT + digits, `*`, `#` | DTMF; green = A, ▲ = B, ▼ = C, red = D |
-| PTT + MONI + 1 to 4 | send a stored DTMF sequence |
+| PTT + MACRO + 1 to 4 | send a stored DTMF sequence |
 
 **M17 only**
 
@@ -49,10 +49,10 @@ All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390
 | red or F1 | put the display of the station heard aside |
 | green on a new message | open the message; any other key closes the notice |
 
-## Quick menu (hold MONI)
+## Macro menu (hold MACRO)
 
-Hold MONI briefly and the menu stays open while you press it. Hold it long and the menu latches; it
-closes with the next press of MONI or with PTT (latching can be turned off with
+Hold MACRO briefly and the menu stays open while you press it. Hold it long and the menu latches; it
+closes with the next press of MACRO or with PTT (latching can be turned off with
 *Accessibility > Macro Latch*).
 
 | Key | FM | M17 |
@@ -195,7 +195,7 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 | Time & Date | | UTC | knob = time zone in half hours, green = date and time |
 | Accessibility > Voice | Off, Beep, 1 to 3 | Off | key beeps or spoken prompts, 3 = most detailed |
 | Accessibility > Phonetic | On, Off | Off | spell with the phonetic alphabet |
-| Accessibility > Macro Latch | On, Off | On | quick menu latches when MONI is held long |
+| Accessibility > Macro Latch | On, Off | On | macro menu latches when MACRO is held long |
 | Default Settings | | | resets settings and VFO, including the callsign. Press green twice |
 
 With Voice 1 to 3, F1 short repeats the last prompt and F1 long reads out the channel on the main
