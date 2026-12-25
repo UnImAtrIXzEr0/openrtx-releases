@@ -9,7 +9,7 @@ the user guides.
 
 <p align="center">
   <img src="assets/openrtx-db2oe-demo.gif" alt="Demo of the firmware: start, menu, channels, M17 receive, destinations, transmit, SMS, echo, settings, info" width="328"><br>
-  <sub>Recorded in the OpenRTX emulator (build test71, 21 Dec 2026) with simulated M17 traffic (callsigns other than DB2OE are made up).
+  <sub>Recorded in the OpenRTX emulator (1.0.0-beta.3) with simulated M17 traffic (callsigns other than DB2OE are made up).
   Full video: <a href="assets/openrtx-db2oe-demo.mp4">openrtx-db2oe-demo.mp4</a> (4 min).</sub>
 </p>
 
