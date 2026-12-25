@@ -1,8 +1,8 @@
 # Quick reference: keys and settings
 
 All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390 / RT3S** and the
-**MD-380 / MD-390 / RT3**. Derived from the source code of firmware commit `1cfcc94f`
-(25 Dec 2026), after 1.0.0-beta.2: older versions differ in some places.
+**MD-380 / MD-390 / RT3**. Written for firmware **1.0.0-beta.3**, from its source code. Older
+versions differ in some places.
 
 🔧 = built in, not reported as tested on a radio yet.
 
@@ -158,7 +158,7 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 | --- | --- | --- | --- |
 | Gain NFM (FM) | 0 to -15 dB | -9 dB | microphone level at 12.5 kHz |
 | Gain FM (FM) | 0 to -15 dB | -6 dB | microphone level at 25 kHz |
-| Gain M17 (M17) | 6 to 42 dB | RT3S 36, MD-380 30 dB | microphone gain |
+| Gain M17 (M17) | 6 to 42 dB | 30 dB | microphone gain |
 | Filter M17 (M17) | On, Off | Off | voice filter, 150 Hz to 3.2 kHz |
 | Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when transmitting |
 | Pre-emph (FM) | double, single, OFF (MD-380: ON, OFF) | single / ON | treble boost when transmitting, single is normal |
