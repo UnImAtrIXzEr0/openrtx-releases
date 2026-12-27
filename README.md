@@ -137,8 +137,8 @@ packages, so there are these kinds:
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
 | `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.4**](../../releases/tag/v1.0.0-beta.4) (the first public beta was beta.2). |
-| `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. Not tested on a radio. The newest 15 are kept. |
-| `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. The newest 10 are kept. |
+| `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. **Not released, not tested on a radio: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 15 are kept. |
+| `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. **Not released: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 10 are kept. |
 
 The version numbers belong to this fork and its own line (1.0.0, 1.0.0-beta.1, ...). They are
 not versions of the official OpenRTX (which is at 0.5) or of qdmr.
@@ -380,8 +380,8 @@ qRTX, deshalb gibt es diese Arten:
 | --- | --- |
 | `vX.Y.Z` | Stabile Version der **DB2OE Edition**, am Funkgerät getestet (noch keine). Firmware und qRTX in einem Release mit gleicher Version. |
 | `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.4**](../../releases/tag/v1.0.0-beta.4) (die erste öffentliche Beta war beta.2). |
-| `test-<Datum>-<Commit>` (Vorabversion) | **Firmware**, nach jedem erfolgreichen Build des Integrationszweigs automatisch gebaut. Nicht am Funkgerät getestet. Die neuesten 15 bleiben erhalten. |
-| `qrtx-test-<Datum>-<Commit>` (Vorabversion) | **qRTX** für Linux (AppImage) und Windows (zip), automatisch gebaut. Die neuesten 10 bleiben erhalten. |
+| `test-<Datum>-<Commit>` (Vorabversion) | **Firmware**, nach jedem erfolgreichen Build des Integrationszweigs automatisch gebaut. **Nicht freigegeben, nicht am Funkgerät getestet: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 15 bleiben erhalten. |
+| `qrtx-test-<Datum>-<Commit>` (Vorabversion) | **qRTX** für Linux (AppImage) und Windows (zip), automatisch gebaut. **Nicht freigegeben: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 10 bleiben erhalten. |
 
 Die Versionsnummern gehören zu diesem Fork und seiner eigenen Reihe (1.0.0, 1.0.0-beta.1, ...). Es sind
 keine Versionen des offiziellen OpenRTX (dort 0.5) oder von qdmr.
