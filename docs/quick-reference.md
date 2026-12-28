@@ -174,8 +174,8 @@ of the compressor.
 
 **After an update from 1.0.0-beta.4 or older** the radio keeps its stored gains, so they are no longer
 at 0 dB. On the RT3S / MD-UV3x0, FM then sounds quieter than before: set *Gain NFM* and *Gain FM* to
-0 dB once. In qRTX, *Set to Defaults* in the Microphone card followed by *Write to Radio* does the same
-for all microphone settings.
+0 dB once. In qRTX, *Read from Radio*, *Set to Defaults* in the Microphone card (shown only after
+reading) and *Write to Radio* do the same for all microphone settings.
 
 ### Audio > Speaker
 
