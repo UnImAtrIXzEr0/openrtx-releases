@@ -1,8 +1,8 @@
 # Quick reference: keys and settings
 
 All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390 / RT3S** and the
-**MD-380 / MD-390 / RT3**. Derived from the source code of 1.0.0-beta.3
-and unchanged in 1.0.0-beta.4 (25 Dec 2026): older versions differ in some places.
+**MD-380 / MD-390 / RT3**. Derived from the source code of
+1.0.0-beta.5: older versions differ in some places, most of all in the microphone settings.
 
 🔧 = built in, not reported as tested on a radio yet.
 
@@ -67,8 +67,10 @@ closes with the next press of MACRO or with PTT (latching can be turned off with
 | 9 | key lock on / off | same |
 | ▲ ▼ or knob | squelch tighter / looser | no effect on M17 |
 
-UNLINK, INFO and ECHO apply to the next transmission only, then the old destination returns. On the
-MD-380 the squelch follows the position of the knob.
+UNLINK, INFO and ECHO apply to the next transmission only, then the old destination returns. A
+reflector as destination also applies to one transmission, then the destination is everyone (ALL)
+again, unless *M17 > Refl. Dest* is set to Keep. On the MD-380 the squelch follows the position of the
+knob.
 
 ## Keys in the menus
 
@@ -154,11 +156,14 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 
 ### Audio > Microphone
 
+The gains are relative to the default of the radio: **0 dB is the default**. `(Std)` marks the default
+of the compressor.
+
 | Entry | Values | Default | Function |
 | --- | --- | --- | --- |
-| Gain NFM (FM) | 0 to -15 dB | -9 dB | microphone level at 12.5 kHz |
-| Gain FM (FM) | 0 to -15 dB | -6 dB | microphone level at 25 kHz |
-| Gain M17 (M17) | 6 to 42 dB | 30 dB | microphone gain |
+| Gain NFM (FM) | -6 to +6 dB (MD-380: up to +1) | 0 dB | microphone level at 12.5 kHz |
+| Gain FM (FM) | -6 to +6 dB (MD-380: up to +3) | 0 dB | microphone level at 25 kHz |
+| Gain M17 (M17) | -6 to +6 dB | 0 dB | microphone level in M17 |
 | Filter M17 (M17) | On, Off | Off | voice filter, 150 Hz to 3.2 kHz |
 | Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when transmitting |
 | Pre-emph (FM) | double, single, OFF (MD-380: ON, OFF) | single / ON | treble boost when transmitting, single is normal |
@@ -166,6 +171,11 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 | Comp Point (FM) | 0 to 15 | 11 | operating point of the compressor, for experiments |
 | Mic AGC (FM) | On, Off | Off | automatic microphone level, not on the MD-380 |
 | AGC Level (FM) | 1 to 8 | 4 | target level of the Mic AGC, not on the MD-380 |
+
+**After an update from 1.0.0-beta.4 or older** the radio keeps its stored gains, so they are no longer
+at 0 dB. On the RT3S / MD-UV3x0, FM then sounds quieter than before: set *Gain NFM* and *Gain FM* to
+0 dB once. In qRTX, *Read from Radio*, *Set to Defaults* in the Microphone card (shown only after
+reading) and *Write to Radio* do the same for all microphone settings.
 
 ### Audio > Speaker
 
@@ -184,6 +194,7 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 | Send Locator | On, Off | Off | send the location without GPS |
 | Meta Text | up to 52 characters | empty | text sent along with your voice |
 | CAN RX Check | On, Off | Off | hear only stations with the same CAN |
+| Refl. Dest | 1 Over, Keep | 1 Over | after one transmission to a reflector, go back to everyone (ALL) or keep the reflector |
 
 ### More
 
