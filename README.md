@@ -38,7 +38,7 @@ the user guides.
 
 The fork focuses on **M17 and FM** on the MD-UV380 / MD-UV390 / RT3S and, since
 1.0.0-beta.3, the MD-380 / MD-390 / RT3, on top of upstream OpenRTX v0.5.0. This is the short
-version for 1.0.0-beta.4. The complete lists, with the test status of
+version for 1.0.0-beta.5. The complete lists, with the test status of
 every item, are in the firmware README: [features](https://github.com/UnImAtrIXzEr0/OpenRTX#features-of-this-fork),
 [fixes](https://github.com/UnImAtrIXzEr0/OpenRTX#what-was-fixed), [test status](https://github.com/UnImAtrIXzEr0/OpenRTX#test-status-in-detail).
 🔧 = built in, but not tested on a radio yet.
@@ -127,7 +127,7 @@ LilyGO T-TWR Plus build of OpenRTX is not published here.
 
 ## Downloads
 
-**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.4](../../releases/tag/v1.0.0-beta.4)**, firmware and qRTX in one release.
+**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.5](../../releases/tag/v1.0.0-beta.5)**, firmware and qRTX in one release.
 Read its notes first: they list what was tested and the known gaps.
 
 Open [Releases](../../releases). This repository publishes the firmware **and** the qRTX
@@ -136,7 +136,7 @@ packages, so there are these kinds:
 | Tag | What it is |
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
-| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.4**](../../releases/tag/v1.0.0-beta.4) (the first public beta was beta.2). |
+| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.5**](../../releases/tag/v1.0.0-beta.5) (the first public beta was beta.2). |
 | `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. **Not released, not tested on a radio: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 15 are kept. |
 | `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. **Not released: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 10 are kept. |
 
@@ -279,7 +279,7 @@ Die Demo oben wurde im Emulator von OpenRTX (1.0.0-beta.3) mit simuliertem M17-V
 ## Was diese Ausgabe mitbringt
 
 Der Fork konzentriert sich auf **M17 und FM** auf MD-UV380 / MD-UV390 / RT3S und seit 1.0.0-beta.3 auch
-auf MD-380 / MD-390 / RT3, aufbauend auf OpenRTX v0.5.0. Das hier ist die Kurzfassung für 1.0.0-beta.4.
+auf MD-380 / MD-390 / RT3, aufbauend auf OpenRTX v0.5.0. Das hier ist die Kurzfassung für 1.0.0-beta.5.
 Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README der Firmware:
 [Funktionen](https://github.com/UnImAtrIXzEr0/OpenRTX#funktionen-dieses-forks),
 [Behobenes](https://github.com/UnImAtrIXzEr0/OpenRTX#was-behoben-wurde),
@@ -369,7 +369,7 @@ LilyGO T-TWR Plus wird hier nicht veröffentlicht.
 
 ## Herunterladen
 
-**Aktuelle Beta: [OpenRTX DB2OE edition 1.0.0-beta.4](../../releases/tag/v1.0.0-beta.4)**, Firmware und
+**Aktuelle Beta: [OpenRTX DB2OE edition 1.0.0-beta.5](../../releases/tag/v1.0.0-beta.5)**, Firmware und
 qRTX in einem Release. Lies zuerst die Hinweise dazu: Dort steht, was getestet wurde und was bekannt
 fehlt.
 
@@ -379,7 +379,7 @@ qRTX, deshalb gibt es diese Arten:
 | Tag | Was es ist |
 | --- | --- |
 | `vX.Y.Z` | Stabile Version der **DB2OE Edition**, am Funkgerät getestet (noch keine). Firmware und qRTX in einem Release mit gleicher Version. |
-| `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.4**](../../releases/tag/v1.0.0-beta.4) (die erste öffentliche Beta war beta.2). |
+| `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.5**](../../releases/tag/v1.0.0-beta.5) (die erste öffentliche Beta war beta.2). |
 | `test-<Datum>-<Commit>` (Vorabversion) | **Firmware**, nach jedem erfolgreichen Build des Integrationszweigs automatisch gebaut. **Nicht freigegeben, nicht am Funkgerät getestet: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 15 bleiben erhalten. |
 | `qrtx-test-<Datum>-<Commit>` (Vorabversion) | **qRTX** für Linux (AppImage) und Windows (zip), automatisch gebaut. **Nicht freigegeben: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 10 bleiben erhalten. |
 
