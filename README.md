@@ -38,7 +38,7 @@ the user guides.
 
 The fork focuses on **M17 and FM** on the MD-UV380 / MD-UV390 / RT3S and, since
 1.0.0-beta.3, the MD-380 / MD-390 / RT3, on top of upstream OpenRTX v0.5.0. This is the short
-version for 1.0.0-beta.5. The complete lists, with the test status of
+version for 1.0.0-beta.6. The complete lists, with the test status of
 every item, are in the firmware README: [features](https://github.com/UnImAtrIXzEr0/OpenRTX#features-of-this-fork),
 [fixes](https://github.com/UnImAtrIXzEr0/OpenRTX#what-was-fixed), [test status](https://github.com/UnImAtrIXzEr0/OpenRTX#test-status-in-detail).
 🔧 = built in, but not tested on a radio yet.
@@ -50,8 +50,8 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
 - No hardware modification needed: tested on an unmodified MD-380, on the RT3S so far only with a
   modified radio.
 - Reflectors and stations as destinations, link and unlink from the radio.
-- Messages (SMS) with templates and a stored inbox.
-- Callsign, meta text, distance and direction of the station heard, and a stored Last Heard log 🔧.
+- Messages (SMS) with templates and a stored inbox, deleted one by one or all at once.
+- Callsign, meta text, distance and direction of the station heard, and a stored Last Heard log.
 - Microphone gain with soft limiter, voice filter, bass and treble.
 
 **FM**
@@ -65,6 +65,7 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
 
 - TX power from 0.1 to 5 W, for example 100 mW next to a hotspot.
 - Scan, and up to 64 channels saved on the radio itself (*Device Memory*).
+- Starts on the channel used last 🔧.
 - Signal meter and squelch in dBm, display dimming, battery display from a measured curve.
 - Menu sorted by use; PTT also works while a menu is open.
 - The MD-380 / MD-390 / RT3 has the same functions except GPS.
@@ -111,7 +112,7 @@ in this edition.
 | Firmware file | Radio | Status in this edition | qRTX |
 | --- | --- | --- | --- |
 | `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (with or without GPS) | **Tested** on one RT3S with GPS | yes |
-| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: first test by one tester, who reports a frequency several 100 Hz too low; see the [known gaps](../../releases/tag/v1.0.0-beta.4) | yes (untested) |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimental**: M17 and FM checked by ear by one tester on one radio, nothing measured; see the [known gaps](../../releases/tag/v1.0.0-beta.6) | yes (untested) |
 | `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | **Tested** on one UHF MD-380 without hardware modification; VHF units, MD-390 and RT3 not tested | yes, new: settings read and a channel written on one MD-380, the rest untested |
 | `openrtx_md9600.bin` | TYT MD-9600 | Untested | no |
 | `openrtx_gd77.sgl` | Radioddity GD-77 | Untested | no |
@@ -127,7 +128,7 @@ LilyGO T-TWR Plus build of OpenRTX is not published here.
 
 ## Downloads
 
-**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.5](../../releases/tag/v1.0.0-beta.5)**, firmware and qRTX in one release.
+**Current beta: [OpenRTX DB2OE edition 1.0.0-beta.6](../../releases/tag/v1.0.0-beta.6)**, firmware and qRTX in one release.
 Read its notes first: they list what was tested and the known gaps.
 
 Open [Releases](../../releases). This repository publishes the firmware **and** the qRTX
@@ -136,7 +137,7 @@ packages, so there are these kinds:
 | Tag | What it is |
 | --- | --- |
 | `vX.Y.Z` | Stable release of the **DB2OE edition**, tested on a radio (none yet). Firmware and qRTX in one release, with the same version. |
-| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.5**](../../releases/tag/v1.0.0-beta.5) (the first public beta was beta.2). |
+| `vX.Y.Z-beta.N` (pre-release) | **Beta** of the next version, tested on a radio, firmware and qRTX in one release. Current: [**v1.0.0-beta.6**](../../releases/tag/v1.0.0-beta.6) (the first public beta was beta.2). |
 | `test-<date>-<commit>` (pre-release) | **Firmware**, built automatically after every successful build of the integration branch. **Not released, not tested on a radio: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 15 are kept. |
 | `qrtx-test-<date>-<commit>` (pre-release) | **qRTX** for Linux (AppImage) and Windows (zip), built automatically. **Not released: do not install unless we ask you to test it.** Its title starts with *UNTESTED*. The newest 10 are kept. |
 
@@ -279,7 +280,7 @@ Die Demo oben wurde im Emulator von OpenRTX (1.0.0-beta.3) mit simuliertem M17-V
 ## Was diese Ausgabe mitbringt
 
 Der Fork konzentriert sich auf **M17 und FM** auf MD-UV380 / MD-UV390 / RT3S und seit 1.0.0-beta.3 auch
-auf MD-380 / MD-390 / RT3, aufbauend auf OpenRTX v0.5.0. Das hier ist die Kurzfassung für 1.0.0-beta.5.
+auf MD-380 / MD-390 / RT3, aufbauend auf OpenRTX v0.5.0. Das hier ist die Kurzfassung für 1.0.0-beta.6.
 Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README der Firmware:
 [Funktionen](https://github.com/UnImAtrIXzEr0/OpenRTX#funktionen-dieses-forks),
 [Behobenes](https://github.com/UnImAtrIXzEr0/OpenRTX#was-behoben-wurde),
@@ -293,9 +294,9 @@ Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README de
 - Kein Hardware-Umbau nötig: getestet an einem nicht umgebauten MD-380, am RT3S bisher nur mit einem
   umgebauten Gerät.
 - Reflektoren und Stationen als Ziele, Verbinden und Trennen am Funkgerät.
-- Nachrichten (SMS) mit Vorlagen und gespeichertem Eingang.
+- Nachrichten (SMS) mit Vorlagen und gespeichertem Eingang, einzeln oder alle auf einmal löschbar.
 - Rufzeichen, Meta-Text, Entfernung und Richtung der gehörten Station, dazu eine gespeicherte
-  Last-Heard-Liste 🔧.
+  Last-Heard-Liste.
 - Mikrofonverstärkung mit weichem Begrenzer, Sprachfilter, Bässe und Höhen.
 
 **FM**
@@ -309,6 +310,7 @@ Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README de
 
 - Sendeleistung von 0,1 bis 5 W, zum Beispiel 100 mW neben einem Hotspot.
 - Suchlauf und bis zu 64 am Funkgerät gespeicherte Kanäle (*Device Memory*).
+- Startet auf dem zuletzt benutzten Kanal 🔧.
 - Signalanzeige und Rauschsperre in dBm, Display-Dimmung, Batterieanzeige nach gemessener Kurve.
 - Menü nach Häufigkeit sortiert, die PTT funktioniert auch bei offenem Menü.
 - MD-380 / MD-390 / RT3 haben dieselben Funktionen außer GPS.
@@ -352,7 +354,7 @@ in dieser Ausgabe an einem Funkgerät getestet.
 | Firmware-Datei | Funkgerät | Stand in dieser Ausgabe | qRTX |
 | --- | --- | --- | --- |
 | `openrtx_mduv3x0.bin` | TYT MD-UV380, MD-UV390, Retevis RT3S (mit oder ohne GPS) | **Getestet** an einem RT3S mit GPS | ja |
-| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimentell**: erster Test durch einen Tester, der eine um einige 100 Hz zu tiefe Frequenz meldet, siehe die [bekannten Lücken](../../releases/tag/v1.0.0-beta.4) | ja (ungetestet) |
+| `openrtx_dm1701.bin` | Baofeng DM-1701, Retevis RT84 | **Experimentell**: M17 und FM von einem Tester an einem Gerät nach Gehör geprüft, nichts gemessen, siehe die [bekannten Lücken](../../releases/tag/v1.0.0-beta.6) | ja (ungetestet) |
 | `openrtx_md3x0.bin` | TYT MD-380, MD-390, Retevis RT3 | **Getestet** an einem UHF-MD-380 ohne Hardware-Umbau; VHF-Geräte, MD-390 und RT3 nicht getestet | ja, neu: an einem MD-380 Einstellungen gelesen und einen Kanal geschrieben, der Rest ungetestet |
 | `openrtx_md9600.bin` | TYT MD-9600 | Ungetestet | nein |
 | `openrtx_gd77.sgl` | Radioddity GD-77 | Ungetestet | nein |
@@ -369,7 +371,7 @@ LilyGO T-TWR Plus wird hier nicht veröffentlicht.
 
 ## Herunterladen
 
-**Aktuelle Beta: [OpenRTX DB2OE edition 1.0.0-beta.5](../../releases/tag/v1.0.0-beta.5)**, Firmware und
+**Aktuelle Beta: [OpenRTX DB2OE edition 1.0.0-beta.6](../../releases/tag/v1.0.0-beta.6)**, Firmware und
 qRTX in einem Release. Lies zuerst die Hinweise dazu: Dort steht, was getestet wurde und was bekannt
 fehlt.
 
@@ -379,7 +381,7 @@ qRTX, deshalb gibt es diese Arten:
 | Tag | Was es ist |
 | --- | --- |
 | `vX.Y.Z` | Stabile Version der **DB2OE Edition**, am Funkgerät getestet (noch keine). Firmware und qRTX in einem Release mit gleicher Version. |
-| `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.5**](../../releases/tag/v1.0.0-beta.5) (die erste öffentliche Beta war beta.2). |
+| `vX.Y.Z-beta.N` (Vorabversion) | **Beta** der nächsten Version, am Funkgerät getestet, Firmware und qRTX in einem Release. Aktuell: [**v1.0.0-beta.6**](../../releases/tag/v1.0.0-beta.6) (die erste öffentliche Beta war beta.2). |
 | `test-<Datum>-<Commit>` (Vorabversion) | **Firmware**, nach jedem erfolgreichen Build des Integrationszweigs automatisch gebaut. **Nicht freigegeben, nicht am Funkgerät getestet: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 15 bleiben erhalten. |
 | `qrtx-test-<Datum>-<Commit>` (Vorabversion) | **qRTX** für Linux (AppImage) und Windows (zip), automatisch gebaut. **Nicht freigegeben: bitte nur installieren, wenn wir dich zum Testen bitten.** Der Titel beginnt mit *UNTESTED*. Die neuesten 10 bleiben erhalten. |
 
