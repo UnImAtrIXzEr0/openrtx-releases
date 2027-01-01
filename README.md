@@ -49,6 +49,8 @@ every item, are in the firmware README: [features](https://github.com/UnImAtrIXz
   on a test bench; longer voice tests over a hotspot or repeater are still missing.
 - No hardware modification needed: tested on an unmodified MD-380, on the RT3S so far only with a
   modified radio.
+  An MD-380 that already has the modification needs
+  [one setting changed](docs/first-installation.md#md-380--md-390--rt3-with-the-m17-hardware-modification) (untested).
 - Reflectors and stations as destinations, link and unlink from the radio.
 - Messages (SMS) with templates and a stored inbox, deleted one by one or all at once.
 - Callsign, meta text, distance and direction of the station heard, and a stored Last Heard log.
@@ -293,6 +295,8 @@ Die vollständigen Listen mit dem Teststand jedes Punkts stehen in der README de
   Am Messplatz gemessen, längere Sprachtests über Hotspot oder Relais fehlen noch.
 - Kein Hardware-Umbau nötig: getestet an einem nicht umgebauten MD-380, am RT3S bisher nur mit einem
   umgebauten Gerät.
+  Ein bereits umgebautes MD-380 braucht
+  [eine geänderte Einstellung](docs/first-installation.md#md-380--md-390--rt3-with-the-m17-hardware-modification) (ungetestet, englisch).
 - Reflektoren und Stationen als Ziele, Verbinden und Trennen am Funkgerät.
 - Nachrichten (SMS) mit Vorlagen und gespeichertem Eingang, einzeln oder alle auf einmal löschbar.
 - Rufzeichen, Meta-Text, Entfernung und Richtung der gehörten Station, dazu eine gespeicherte

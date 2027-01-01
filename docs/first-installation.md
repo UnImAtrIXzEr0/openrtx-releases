@@ -31,6 +31,36 @@ with qRTX (from 1.0.0-beta.4 on) has not been tested yet.
 2. Read the codeplug with qRTX (*Radio > Read from Radio*), edit it (channels, M17 reflectors and
    stations, ...) and write it back.
 
+## MD-380 / MD-390 / RT3 with the M17 hardware modification
+
+This firmware needs no modification for M17. A radio that already has the
+[modification from the OpenRTX guide](https://openrtx.org/#/M17/md380_mods) needs one setting
+changed. **This is derived from the source code, no modified MD-380 has been tested yet.**
+
+| | Not modified | Modified |
+| --- | --- | --- |
+| FM | works | should work |
+| M17 transmit | works | should work |
+| M17 receive, *M17 Modem* = *Baseband chip* (default) | works | probably does not work |
+| M17 receive, *M17 Modem* = *Analog* | does not work | should work |
+
+To change it in qRTX:
+
+1. Switch the radio on normally and connect it.
+2. Open *Device Settings* and read the settings from the radio.
+3. Press **Ctrl+Shift+M**. This shows hidden rows.
+4. Set *M17 Modem* to *Analog* and write the settings to the radio.
+5. Switch the radio off and on again.
+
+With *Analog*, M17 transmit also uses the modified microphone path and the analog modulation. That
+signal is less clean than the one of the baseband chip (symbol error about 13 % instead of 6 %,
+measured on an unmodified MD-380).
+
+The guide asks for the removal of capacitor **C556** since 1 June 2022. If it is still fitted, M17
+receive is worse.
+
+If you have a modified radio, please [report](troubleshooting.md) how M17 works in both directions.
+
 ## Going back to the vendor firmware
 
 Put the radio in bootloader mode and write the vendor firmware file, either with qRTX
