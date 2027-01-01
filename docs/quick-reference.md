@@ -2,7 +2,7 @@
 
 All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390 / RT3S** and the
 **MD-380 / MD-390 / RT3**. Derived from the source code of
-1.0.0-beta.5: older versions differ in some places, most of all in the microphone settings.
+1.0.0-beta.6: older versions differ in some places, most of all in the microphone settings.
 
 🔧 = built in, not reported as tested on a radio yet.
 
@@ -53,7 +53,7 @@ All keys and settings of the firmware at a glance, for the **MD-UV380 / MD-UV390
 
 Hold MACRO briefly and the menu stays open while you press it. Hold it long and the menu latches; it
 closes with the next press of MACRO or with PTT (latching can be turned off with
-*Accessibility > Macro Latch*).
+*Sound & Keys > Macro Latch*).
 
 | Key | FM | M17 |
 | :---: | --- | --- |
@@ -79,7 +79,7 @@ knob.
 | ▲ ▼ | select a line |
 | knob | change the value in `< >` at once; in lists without values, select a line |
 | green | open, or start text input |
-| red | back |
+| red | back, the line that was open stays selected |
 | PTT | close the menu and transmit at once (not on the Test Page) |
 
 **Text input:** press keys repeatedly as on an old mobile phone, ▲ or ▼ deletes the last character,
@@ -88,28 +88,33 @@ green saves, red discards. `0` = space, `*` = hyphen and slash.
 **Sending a message:** type the text, green opens the actions, green again sends. Template and
 recipient can be chosen there too.
 
+**Deleting messages:** green on an open message offers *Delete*. *Delete all* is the last line of the list,
+▲ on the first line gets there at once. It asks first and shows how many messages are unread. A message
+that arrives meanwhile is kept. qRTX can delete them on the radio too.
+
 **Keys in lists**
 
 | List | Key | Function |
 | --- | --- | --- |
-| Last Heard | green short / long | set as destination / save under *Stations* |
+| Last Heard | green short / long | details with date and time, there green again: set as destination (M17 only) / save under *Stations* |
 | Last Heard | `#` | details on / off |
 | Destinations | `#` short / long | switch Reflectors / Stations / delete a saved station |
 | Save Channel | `#` long | clear the slot |
 
 ## Main menu
 
-Entries without effect in the current mode are hidden.
+Entries without effect in the current mode are hidden here and in *Channel Setup*. *Settings* shows
+everything in both modes, so you can change FM settings in M17 and the other way round.
 
 | Entry | Function |
 | --- | --- |
 | Channel Setup | settings of the current channel or VFO |
 | Destinations (M17) | choose the destination: reflectors and stations |
-| Messages (M17) | read, write and answer messages |
-| Last Heard (M17) | stations heard, kept after switching off 🔧 |
-| Channels | channels of the selected bank |
+| Messages (M17) | read, write, answer and delete messages |
+| Last Heard | M17 stations heard, also shown in FM, kept after switching off |
+| Channels | channels of the selected bank. *All channels* also lists those saved on the radio, as `M05 name` for slot 5 |
 | Memory Banks | select a channel bank, also *Device Memory* |
-| Scan | scan the bank, or the amateur band in the VFO |
+| Scan | scan the bank, or the amateur band in the VFO. *All channels* includes those saved on the radio |
 | Save Channel | save the current setup in one of 64 slots on the radio |
 | GPS | position and satellites (only with a GPS module) |
 | Settings | radio settings, see below |
@@ -129,7 +134,7 @@ Entries without effect in the current mode are hidden.
 | Bandwidth (FM) | 12.5 / 25 kHz | narrow or wide FM |
 | CAN (M17) | 0 to 15 | channel access number, similar to the DMR colour code |
 
-On channels of the *Device Memory*, changes are saved when you leave the menu, except Reverse.
+On channels saved on the radio (*Device Memory*, also in *All channels*), changes are saved when you leave the menu, except Reverse.
 
 ## Settings
 
@@ -152,10 +157,10 @@ On channels of the *Device Memory*, changes are saved when you leave the menu, e
 | Step | 1 to 100 kHz | 12.5 kHz | step in the VFO and for the scan |
 | Auto Shift | R1 EU, R2 US, R3 VK, OFF | R1 EU | repeater shift in the VFO from the band plan |
 | TX Timeout | OFF, 30 s to 15 min | 3 min | ends transmissions that are too long |
-| Tail Elim. (FM) | Off, 120, 180, 240 | Off | with CTCSS, removes the noise at the end of an over (phase shift in degrees) |
 
 ### Audio > Microphone
 
+(FM) or (M17) after a name is the mode in which the setting has an effect.
 The gains are relative to the default of the radio: **0 dB is the default**. `(Std)` marks the default
 of the compressor.
 
@@ -166,11 +171,11 @@ of the compressor.
 | Gain M17 (M17) | -6 to +6 dB | 0 dB | microphone level in M17 |
 | Filter M17 (M17) | On, Off | Off | voice filter, 150 Hz to 3.2 kHz |
 | Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when transmitting |
-| Pre-emph (FM) | double, single, OFF (MD-380: ON, OFF) | single / ON | treble boost when transmitting, single is normal |
+| Pre-emph (FM) | On, Off | On | treble boost when transmitting, On is normal |
 | Compressor (FM) | On, Off | Off | raises quiet speech |
-| Comp Point (FM) | 0 to 15 | 11 | operating point of the compressor, for experiments |
+| Comp Point (FM) | 0 to 15 | 11 | operating point of the compressor, for experiments. Shown while the compressor is on |
 | Mic AGC (FM) | On, Off | Off | automatic microphone level, not on the MD-380 |
-| AGC Level (FM) | 1 to 8 | 4 | target level of the Mic AGC, not on the MD-380 |
+| AGC Level (FM) | 1 to 8 | 4 | target level of the Mic AGC, not on the MD-380. Shown while the Mic AGC is on |
 
 **After an update from 1.0.0-beta.4 or older** the radio keeps its stored gains, so they are no longer
 at 0 dB. On the RT3S / MD-UV3x0, FM then sounds quieter than before: set *Gain NFM* and *Gain FM* to
@@ -185,7 +190,7 @@ reading) and *Write to Radio* do the same for all microphone settings.
 | Bass / Treble M17 (M17) | -6 to +6 dB | 0 dB | tone when receiving |
 | De-emph (FM) | On, Off | On | normal treble cut when receiving, not on the MD-380 |
 
-### M17 (shown in M17 only)
+### M17
 
 | Entry | Values | Default | Function |
 | --- | --- | --- | --- |
@@ -200,14 +205,15 @@ reading) and *Write to Radio* do the same for all microphone settings.
 
 | Entry | Values | Default | Function |
 | --- | --- | --- | --- |
-| FM > DTMF Mem 1 to 4 | up to 16 characters | empty | DTMF sequences. ▲ = A to D, ▼ = delete |
+| FM > Tail Elim. (FM) | Off, 120, 180, 240 | Off | with CTCSS, removes the noise at the end of an over (phase shift in degrees) |
+| FM > DTMF Mem 1 to 4 (FM) | up to 16 characters | empty | DTMF sequences. ▲ = A to D, ▼ = delete. Also in qRTX, *Device Settings* |
 | GPS > GPS Enabled | On, Off | Off | turn GPS on |
 | GPS > GPS Set Time | On, Off | Off | set the clock from GPS |
 | Time & Date | | UTC | knob = time zone in half hours, green = date and time |
-| Accessibility > Voice | Off, Beep, 1 to 3 | Off | key beeps or spoken prompts, 3 = most detailed |
-| Accessibility > Phonetic | On, Off | Off | spell with the phonetic alphabet |
-| Accessibility > Macro Latch | On, Off | On | macro menu latches when MACRO is held long |
-| Default Settings | | | resets settings and VFO, including the callsign. Press green twice |
+| Sound & Keys > Voice | Off, Beep, 1 to 3 | Off | key beeps or spoken prompts, 3 = most detailed |
+| Sound & Keys > Phonetic | On, Off | Off | spell with the phonetic alphabet |
+| Sound & Keys > Macro Latch | On, Off | On | macro menu latches when MACRO is held long |
+| Default Settings | | | resets settings and VFO, but keeps your callsign and locator. Press green twice |
 
 With Voice 1 to 3, F1 short repeats the last prompt and F1 long reads out the channel on the main
 screen. F1 then no longer works as monitor.
@@ -219,6 +225,9 @@ selects a test signal for the next transmission. PTT is blocked on the Test Page
 main screen first. The test signal turns off after one transmission or five minutes.
 
 ## Keys held while switching on
+
+The radio starts where it was switched off: in the VFO or in channel mode, with the bank and
+channel used last.
 
 | Keys | Function |
 | --- | --- |
